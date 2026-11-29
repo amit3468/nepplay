@@ -2136,3 +2136,44 @@ window.deductCoins = async function() {
     msgEl.textContent = '❌ Error: ' + err.message;
   }
 };
+// ============================================================
+// USER DETAILS MODAL
+// ============================================================
+window.openUserDetail = function(uid) {
+  const u = allUsers.find(x => x.id === uid);
+  if (!u) return;
+
+  const modal = document.getElementById('detailModal');
+  const content = document.getElementById('detailModalContent');
+
+  content.innerHTML = `
+    <h2 style="color:#fff;margin-bottom:5px;">👤 ${escapeDetail(u.username || 'User')}</h2>
+    <p style="color:#9ca3af;font-size:13px;margin-bottom:15px;">User ID: <code>${u.id}</code></p>
+    
+    <div class="dm-section">
+      <div class="dm-row"><span class="dm-k">Email</span><span class="dm-v">${escapeDetail(u.email || '—')}</span></div>
+      <div class="dm-row"><span class="dm-k">Phone</span><span class="dm-v">${escapeDetail(u.phone || '—')}</span></div>
+      <div class="dm-row"><span class="dm-k">Role</span><span class="dm-v">${escapeDetail(u.role || 'member')}</span></div>
+      <div class="dm-row"><span class="dm-k">Joined</span><span class="dm-v">${fmtDate(u.createdAt)}</span></div>
+    </div>
+
+    <div class="dm-section" style="background:rgba(34,197,94,0.1); border-color:rgba(34,197,94,0.3);">
+      <h3 style="color:#4ade80; margin-bottom:10px; font-size:14px;">💰 Financials</h3>
+      <div class="dm-row"><span class="dm-k">Wallet Balance</span><span class="dm-v" style="color:#4ade80; font-weight:900;">Rs ${Number(u.walletBalance || 0).toLocaleString()}</span></div>
+      <div class="dm-row"><span class="dm-k">Coin Balance</span><span class="dm-v" style="color:#fbbf24; font-weight:900;">🪙 ${Number(u.coinBalance || 0).toLocaleString()}</span></div>
+    </div>
+
+    <div class="dm-actions" style="margin-top:20px;">
+      <button onclick="deleteUser('${u.id}', '${(u.username || '').replace(/'/g,'')}')" style="background:linear-gradient(135deg,#ef4444,#b91c1c); color:#fff; border:none; padding:10px; border-radius:8px; font-weight:bold; cursor:pointer;">🗑️ Delete User</button>
+      <button onclick="closeDetailModal()" style="background:transparent; border:1px solid #2a2d4a; color:#fff; padding:10px; border-radius:8px; font-weight:bold; cursor:pointer;">Close</button>
+    </div>
+  `;
+
+  modal.classList.add('open');
+};
+
+// Make sure this exists for the modal to close properly
+window.closeDetailModal = function() {
+  const modal = document.getElementById('detailModal');
+  if (modal) modal.classList.remove('open');
+};
