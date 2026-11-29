@@ -1661,17 +1661,21 @@ onAuthStateChanged(auth, async (user) => {
 
     let display = user.email || user.uid || "Member";
     let profile = {};
-    try {
+        try {
         const uDoc = await getDoc(doc(db, "users", user.uid));
         if (uDoc.exists()) {
             profile = uDoc.data();
+            
+            // 1. Load Wallet Balance
             const wb = Number(profile.walletBalance || 0);
             const wbEl = document.getElementById('walletBalanceDisplay');
             if (wbEl) wbEl.textContent = 'Rs. ' + wb.toLocaleString();
-                      // Load Coins
+            
+            // 2. Load Coin Balance (THIS WAS MISSING!)
             const coins = Number(profile.coinBalance || 0);
             const coinEl = document.getElementById('coinBalanceDisplay');
             if (coinEl) coinEl.textContent = coins.toLocaleString();
+
             display = profile.fullName || profile.username || profile.email || display;
             currentUsername = profile.username || null;
         }
