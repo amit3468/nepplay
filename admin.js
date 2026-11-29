@@ -2072,6 +2072,11 @@ window.giveCoins = async function() {
     await updateDoc(doc(db, 'users', user.uid), {
       coinBalance: increment(amount)
     });
+    await addDoc(collection(db, 'coin_ledger'), {
+  userId: user.uid, username: user.data.username || username, 
+  amount: amount, type: 'Admin Add', description: 'Coins added by Admin',
+  createdAt: serverTimestamp()
+});
 
     msgEl.style.color = '#4ade80';
     msgEl.textContent = `✅ Successfully gave ${amount.toLocaleString()} coins for Rs ${npr} deposit to ${username}!`;
@@ -2239,6 +2244,11 @@ window.modalDeductCoins = async function(uid) {
   try {
     await updateDoc(doc(db, 'users', uid), { coinBalance: increment(-amount) }); // Negative increment
     window.showToast(`✅ Deducted ${amount} coins!`);
+    await addDoc(collection(db, 'coin_ledger'), {
+  userId: user.uid, username: user.data.username || username, 
+  amount: amount, type: 'Admin Add', description: 'Coins added by Admin',
+  createdAt: serverTimestamp()
+});
     
     // Refresh user list in background, then re-open modal to show new balance
     await window.loadUsers();
