@@ -198,7 +198,6 @@ let isPayingWithWallet = false;
 let isPayingWithCoins = false;
   let userWalletBal = 0;
 let userCoins = 0; // 👈 ADD THIS LINE
-let isPayingWithWallet = false;
 let isPayingWithCoins = false;
 let paymentMethods = [];
 let selectedPaymentId = "";
@@ -325,6 +324,7 @@ onAuthStateChanged(auth, async (user) => {
         const uDoc = await getDocFromServer(doc(db, "users", user.uid));
         if (uDoc.exists()) {
             userWalletBal = Number(uDoc.data().walletBalance || 0);
+          userCoins = Number(uDoc.data().coinBalance || 0);
             if (uDoc.data().username) currentUsername = uDoc.data().username;
         }
 
@@ -392,7 +392,7 @@ $("registrationForm").addEventListener("submit", async (event) => {
         playingAs: playingMode,
         amount: Number(tournament.entryFee || 0),
         entryType: "paid",
-        status: isPayingWithWallet ? "confirmed" : "pending",
+        status: "pending",
         registeredAt: serverTimestamp()
     };
 
