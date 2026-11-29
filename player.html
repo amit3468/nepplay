@@ -354,6 +354,35 @@
                     <p id="stat-winrate-sub" class="text-xs text-gray-600 mt-1">—</p>
                 </div>
             </div>
+            <!-- ⭐ NEP COIN WALLET TRACKER -->
+<div style="background: linear-gradient(135deg, rgba(251,191,36,.15), rgba(20,12,45,.95)); border: 2px solid rgba(251,191,36,.6); border-radius: 18px; padding: 24px; margin-bottom: 26px;">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 15px;">
+    <div>
+      <h2 style="font-size: 1.2rem; font-weight: 900; color: #fbbf24; margin: 0;">🪙 My NEP Coins</h2>
+      <p style="font-size: 0.85rem; color: #a8a3c9; margin-top: 4px;">Track your earnings and spending</p>
+    </div>
+    <div style="text-align: right; background: rgba(0,0,0,0.3); padding: 10px 20px; border-radius: 12px; border: 1px solid rgba(251,191,36,.3);">
+      <div style="font-size: 0.75rem; color: #a8a3c9; text-transform: uppercase; font-weight: 800;">Current Balance</div>
+      <div id="profileCoinBalance" style="font-size: 2rem; font-weight: 900; color: #fff; line-height: 1;">0</div>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px;">
+    <div style="background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.3); padding: 12px; border-radius: 10px; text-align: center;">
+      <div style="font-size: 0.75rem; color: #4ade80; font-weight: 800;">TOTAL EARNED</div>
+      <div id="profileCoinEarned" style="font-size: 1.3rem; font-weight: 900; color: #fff;">0</div>
+    </div>
+    <div style="background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3); padding: 12px; border-radius: 10px; text-align: center;">
+      <div style="font-size: 0.75rem; color: #fca5a5; font-weight: 800;">TOTAL SPENT</div>
+      <div id="profileCoinSpent" style="font-size: 1.3rem; font-weight: 900; color: #fff;">0</div>
+    </div>
+  </div>
+
+  <h3 style="font-size: 0.95rem; font-weight: 800; color: #fff; margin-bottom: 10px;">Recent Transactions</h3>
+  <div id="profileCoinHistory" style="display: flex; flex-direction: column; gap: 8px;">
+    <div style="text-align: center; color: #6b7280; font-size: 0.85rem; padding: 10px;">Loading history...</div>
+  </div>
+</div>
 
             <!-- ⭐ REFER & EARN CARD — own profile only -->
             <div id="profile-refCard" class="hidden glass-panel rounded-xl p-5 sm:p-6 mb-6">
@@ -565,6 +594,61 @@
             messagingSenderId: "893565645520",
             appId: "1:893565645520:web:09d4cb4069dae55d6ee4d5"
         };
+                // ⭐ Fetch Coin Data
+        const coinBal = Number(profileData.coinBalance || 0);
+        document.getElementById('profileCoinBalance').textContent = coinBal.toLocaleString();
+
+        // Fetch Coin Ledger History
+        try {
+            const { query, collection, where, orderBy, getDocs } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js");
+            const ledgerQuery = query(
+                collection(db, 'coin_ledger'),
+                where('userId', '==', user.uid),
+                orderBy('createdAt', 'desc'),
+                limit(15)
+            );
+            const ledgerSnap = await getDocs(ledgerQuery);
+            
+            let totalEarned = 0;
+            let totalSpent = 0;
+            let historyHTML = '';
+
+            if (ledgerSnap.empty) {
+                document.getElementById('profileCoinHistory').innerHTML = '<div style="text-align: center; color: #6b7280; font-size: 0.85rem; padding: 10px;">No transactions yet. Play a match to earn coins!</div>';
+            } else {
+                ledgerSnap.forEach(doc => {
+                    const tx = doc.data();
+                    const amount = Number(tx.amount || 0);
+                    const isPositive = amount > 0;
+                    
+                    if (isPositive) totalEarned += amount;
+                    else totalSpent += Math.abs(amount);
+
+                    // Format date
+                    const dateStr = tx.createdAt?.toDate ? tx.createdAt.toDate().toLocaleDateString('en-GB', { day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit' }) : 'Just now';
+                    
+                    historyHTML += `
+                        <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.03); padding: 10px 14px; border-radius: 8px; border-left: 3px solid ${isPositive ? '#4ade80' : '#ef4444'};">
+                            <div>
+                                <div style="font-weight: 800; color: #fff; font-size: 0.85rem;">${tx.description || tx.type}</div>
+                                <div style="font-size: 0.7rem; color: #9ca3af;">${dateStr}</div>
+                            </div>
+                            <div style="font-weight: 900; font-size: 1rem; color: ${isPositive ? '#4ade80' : '#fca5a5'};">
+                                ${isPositive ? '+' : ''}${amount.toLocaleString()}
+                            </div>
+                        </div>
+                    `;
+                });
+                document.getElementById('profileCoinHistory').innerHTML = historyHTML;
+            }
+
+            document.getElementById('profileCoinEarned').textContent = totalEarned.toLocaleString();
+            document.getElementById('profileCoinSpent').textContent = totalSpent.toLocaleString();
+
+        } catch (e) {
+            console.log("Coin ledger error (safe to ignore if empty):", e);
+            document.getElementById('profileCoinHistory').innerHTML = '<div style="text-align: center; color: #6b7280; font-size: 0.85rem;">History unavailable.</div>';
+        }
 
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
