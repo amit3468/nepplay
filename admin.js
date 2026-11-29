@@ -2158,9 +2158,22 @@ window.openUserDetail = function(uid) {
     </div>
 
     <div class="dm-section" style="background:rgba(34,197,94,0.1); border-color:rgba(34,197,94,0.3);">
-      <h3 style="color:#4ade80; margin-bottom:10px; font-size:14px;">💰 Financials</h3>
+      <h3 style="color:#4ade80; margin-bottom:10px; font-size:14px;">💰 Balances</h3>
       <div class="dm-row"><span class="dm-k">Wallet Balance</span><span class="dm-v" style="color:#4ade80; font-weight:900;">Rs ${Number(u.walletBalance || 0).toLocaleString()}</span></div>
-      <div class="dm-row"><span class="dm-k">Coin Balance</span><span class="dm-v" style="color:#fbbf24; font-weight:900;">🪙 ${Number(u.coinBalance || 0).toLocaleString()}</span></div>
+      
+      <!-- UPDATED COIN SECTION WITH ADD/DEDUCT -->
+      <div class="dm-row" style="display: block; background: rgba(0,0,0,0.2); padding: 12px; border-radius: 8px; margin-top: 10px;">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+          <span class="dm-k">Coin Balance</span>
+          <span class="dm-v" style="color:#fbbf24; font-weight:900;">🪙 ${Number(u.coinBalance || 0).toLocaleString()}</span>
+        </div>
+        
+        <div style="display: flex; gap: 8px; margin-top: 10px;">
+          <input type="number" id="modalCoinAmount_${u.id}" placeholder="Amount" style="flex: 1; padding: 8px; border-radius: 6px; border: 1px solid #2a2d4a; background: #0f1124; color: #fff; font-family: inherit; outline: none;">
+          <button onclick="modalAddCoins('${u.id}')" style="background: #fbbf24; color: #1a0b3d; border: none; border-radius: 6px; padding: 8px 12px; font-weight: 800; cursor: pointer;">+ Add</button>
+          <button onclick="modalDeductCoins('${u.id}')" style="background: #ef4444; color: #fff; border: none; border-radius: 6px; padding: 8px 12px; font-weight: 800; cursor: pointer;">- Deduct</button>
+        </div>
+      </div>
     </div>
 
     <div class="dm-actions" style="margin-top:20px;">
@@ -2176,4 +2189,61 @@ window.openUserDetail = function(uid) {
 window.closeDetailModal = function() {
   const modal = document.getElementById('detailModal');
   if (modal) modal.classList.remove('open');
+};
+
+// ============================================================
+// MODAL COIN ACTIONS
+// ============================================================
+window.modalAddCoins = async function(uid) {
+  const input = document.getElementById(`modalCoinAmount_${uid}`);
+  const amount = Number(input.value);
+
+  if (!amount || amount <= 0) {
+    window.showToast('❌ Enter a valid amount', true);
+    return;
+  }
+
+  if (!confirm(`Add ${amount} coins to this user?`)) return;
+
+  try {
+    await updateDoc(doc(db, 'users', uid), { coinBalance: increment(amount) });
+    window.showToast(`✅ Added ${amount} coins!`);
+    
+    // Refresh user list in background, then re-open modal to show new balance
+    await window.loadUsers();
+    window.openUserDetail(uid); 
+  } catch (err) {
+    window.showToast('❌ ' + err.message, true);
+  }
+};
+
+window.modalDeductCoins = async function(uid) {
+  const input = document.getElementById(`modalCoinAmount_${uid}`);
+  const amount = Number(input.value);
+
+  if (!amount || amount <= 0) {
+    window.showToast('❌ Enter a valid amount', true);
+    return;
+  }
+
+  const user = allUsers.find(x => x.id === uid);
+  const currentCoins = Number(user?.coinBalance || 0);
+
+  if (currentCoins < amount) {
+    window.showToast(`❌ Cannot deduct. User only has ${currentCoins} coins.`, true);
+    return;
+  }
+
+  if (!confirm(`Deduct ${amount} coins from this user?`)) return;
+
+  try {
+    await updateDoc(doc(db, 'users', uid), { coinBalance: increment(-amount) }); // Negative increment
+    window.showToast(`✅ Deducted ${amount} coins!`);
+    
+    // Refresh user list in background, then re-open modal to show new balance
+    await window.loadUsers();
+    window.openUserDetail(uid); 
+  } catch (err) {
+    window.showToast('❌ ' + err.message, true);
+  }
 };
