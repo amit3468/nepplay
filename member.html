@@ -1667,8 +1667,11 @@ onAuthStateChanged(auth, async (user) => {
             profile = uDoc.data();
             
             // 1. Load Wallet Balance
+            const wb = Number(profile.walletBalance || 0);
+            const wbEl = document.getElementById('walletBalanceDisplay');
+            if (wbEl) wbEl.textContent = 'Rs. ' + wb.toLocaleString();
             
-            // 2. Load Coin Balance (THIS WAS MISSING!)
+            // 2. Load Coin Balance (THIS IS THE MISSING PIECE)
             const coins = Number(profile.coinBalance || 0);
             const coinEl = document.getElementById('coinBalanceDisplay');
             if (coinEl) coinEl.textContent = coins.toLocaleString();
