@@ -772,9 +772,14 @@
           </div>
         </div>
 
-        <button onclick="giveCoins()" style="background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #1a0b3d; border: none; padding: 12px 24px; border-radius: 8px; font-weight: 900; cursor: pointer; width: 100%;">
-          🪙 Give Coins
-        </button>
+                <div style="display: flex; gap: 10px;">
+          <button onclick="giveCoins()" style="background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #1a0b3d; border: none; padding: 12px 24px; border-radius: 8px; font-weight: 900; cursor: pointer; flex: 1;">
+            🪙 Give Coins
+          </button>
+          <button onclick="deductCoins()" style="background: linear-gradient(135deg, #ef4444, #b91c1c); color: #fff; border: none; padding: 12px 24px; border-radius: 8px; font-weight: 900; cursor: pointer; flex: 1;">
+            📉 Deduct Coins
+          </button>
+        </div>
 
         <p id="coinMsg" style="margin-top: 15px; font-weight: bold; text-align: center;"></p>
       </div>
