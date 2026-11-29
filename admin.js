@@ -2085,3 +2085,54 @@ window.giveCoins = async function() {
     msgEl.textContent = '❌ Error: ' + err.message;
   }
 };
+
+window.deductCoins = async function() {
+  const username = document.getElementById('coinSearchInput').value.trim();
+  const amount = Number(document.getElementById('coinAmount').value) || 0;
+  const msgEl = document.getElementById('coinMsg');
+
+  if (!username || amount <= 0) {
+    msgEl.style.color = '#ef4444';
+    msgEl.textContent = '❌ Enter a valid username and amount to deduct.';
+    return;
+  }
+
+  if (!confirm(`Are you sure you want to DEDUCT ${amount.toLocaleString()} coins from ${username}?`)) return;
+
+  msgEl.style.color = '#fbbf24';
+  msgEl.textContent = '⏳ Searching...';
+
+  try {
+    const user = await findUidByUsername(username);
+    if (!user) {
+      msgEl.style.color = '#ef4444';
+      msgEl.textContent = `❌ User "${username}" not found.`;
+      return;
+    }
+
+    // Check current balance first to prevent negative coins
+    const currentCoins = Number(user.data.coinBalance || 0);
+    if (currentCoins < amount) {
+      msgEl.style.color = '#ef4444';
+      msgEl.textContent = `❌ Cannot deduct. ${username} only has ${currentCoins.toLocaleString()} coins.`;
+      return;
+    }
+
+    // Deduct the coins using a negative increment
+    await updateDoc(doc(db, 'users', user.uid), {
+      coinBalance: increment(-amount) // Notice the MINUS sign here
+    });
+
+    msgEl.style.color = '#4ade80';
+    msgEl.textContent = `✅ Successfully deducted ${amount.toLocaleString()} coins from ${username}!`;
+    
+    // Clear inputs
+    document.getElementById('nprAmount').value = '';
+    document.getElementById('coinAmount').value = '';
+    
+  } catch (err) {
+    console.error(err);
+    msgEl.style.color = '#ef4444';
+    msgEl.textContent = '❌ Error: ' + err.message;
+  }
+};
