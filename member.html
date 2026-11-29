@@ -2656,236 +2656,75 @@ async function loadMyWeeklyBonus(uid) {
 </script>
 
 <script type="module">
-(async () => {
-  try {
-    const { getApps } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js");
-    const { getFirestore, doc, getDoc, setDoc, increment } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js");
+import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import {
+  getFirestore, doc, getDoc, collection, query, where, getDocs,
+  updateDoc, arrayUnion, orderBy, limit, increment
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
-    const app = getApps()[0];
-    if (!app) return;
-    const db = getFirestore(app);
-    const ref = doc(db, "site_stats", "main");
+const cfg = {
+    apiKey: "AIzaSyDydTDF5_DOC3BDH6YAbkcNu_NT0qmRcTc",
+    authDomain: "nepplaygaming.firebaseapp.com",
+    projectId: "nepplaygaming",
+    storageBucket: "nepplaygaming.firebasestorage.app",
+    messagingSenderId: "893565645520",
+    appId: "1:893565645520:web:09d4cb4069dae55d6ee4d5"
+};
+const app  = getApps().length ? getApps()[0] : initializeApp(cfg);
+const db   = getFirestore(app);
+const auth = getAuth(app);
 
-    const SESSION_KEY = "nep_visit_logged";
-    const isNewSession = !sessionStorage.getItem(SESSION_KEY);
+let currentUid = null;
+let currentUsername = null;
 
-    const now = new Date();
-    const nptMs = now.getTime() + (5 * 60 + 45) * 60 * 1000;
-    const today = new Date(nptMs).toISOString().slice(0, 10);
+// ⭐ Load User Data, Wallet, and Coins
+onAuthStateChanged(auth, async (user) => {
+    if (!user) {
+        window.location.href = "/login.html?redirect=" + encodeURIComponent("/member.html");
+        return;
+    }
+    currentUid = user.uid;
 
-    let lastDate = null;
+    const avatar = document.getElementById("userAvatar");
+    const nameEl = document.getElementById("userName");
+    const welcomeNameEl = document.getElementById("welcomeName");
+
+    let display = user.email || user.uid || "Member";
+    
     try {
-      const snap = await getDoc(ref);
-      if (snap.exists()) lastDate = snap.data().todayDate;
-    } catch (e) {}
+        const uDoc = await getDoc(doc(db, "users", user.uid));
+        if (uDoc.exists()) {
+            const profile = uDoc.data();
+            
+            // 1. Load Wallet Balance
+            const wb = Number(profile.walletBalance || 0);
+            const wbEl = document.getElementById('walletBalanceDisplay');
+            if (wbEl) wbEl.textContent = 'Rs. ' + wb.toLocaleString();
+            
+            // 2. Load Coin Balance
+            const coins = Number(profile.coinBalance || 0);
+            const coinEl = document.getElementById('coinBalanceDisplay');
+            if (coinEl) coinEl.textContent = coins.toLocaleString();
 
-    const patch = {
-      totalPageViews: increment(1),
-      lastVisitAt: new Date().toISOString()
-    };
-
-    if (isNewSession) {
-      patch.totalVisits = increment(1);
-      sessionStorage.setItem(SESSION_KEY, "1");
-    }
-
-    if (lastDate !== today) {
-      patch.todayDate = today;
-      patch.todayVisits = isNewSession ? 1 : 0;
-    } else if (isNewSession) {
-      patch.todayVisits = increment(1);
-    }
-
-    await setDoc(ref, patch, { merge: true });
-  } catch (e) {
-    console.warn("[visitor-tracker] failed:", e && e.message);
-  }
-})();
-</script>
-<script>
-(function () {
-  function setHeroDate() {
-    const now = new Date();
-    const nptMs = now.getTime() + (5 * 60 + 45) * 60 * 1000;
-    const npt = new Date(nptMs);
-
-    const months = ['JAN','FEB','MAR','APR','MAY','JUN',
-                    'JUL','AUG','SEP','OCT','NOV','DEC'];
-    const m = months[npt.getUTCMonth()];
-    const d = String(npt.getUTCDate()).padStart(2, '0');
-    const y = npt.getUTCFullYear();
-
-    const mEl = document.getElementById('heroDateMonth');
-    const dEl = document.getElementById('heroDateDay');
-    const yEl = document.getElementById('heroDateYear');
-    if (mEl) mEl.textContent = m;
-    if (dEl) dEl.textContent = d;
-    if (yEl) yEl.textContent = y;
-  }
-
-  setHeroDate();
-  setInterval(setHeroDate, 5 * 60 * 1000);
-})();
-</script>
-<script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/service-worker.js').catch(() => {});
-  });
-}
-</script>
-<!-- ⭐ PWA: Install button + modal + script -->
-<style>
-  @keyframes pwaPulse {
-    0%, 100% { box-shadow: 0 4px 14px rgba(251,191,36,.5); transform: scale(1); }
-    50%      { box-shadow: 0 4px 22px rgba(251,191,36,.9); transform: scale(1.06); }
-  }
-  #pwaInstallBtn {
-    width: 36px; height: 36px; border-radius: 50%;
-    background: linear-gradient(135deg, #fbbf24, #f59e0b);
-    border: none; cursor: pointer; color: #1a0b3d;
-    font-size: 17px; flex-shrink: 0;
-    display: none; align-items: center; justify-content: center;
-    box-shadow: 0 4px 14px rgba(251,191,36,.5);
-    -webkit-tap-highlight-color: transparent;
-    animation: pwaPulse 2s ease-in-out infinite;
-    margin-right: 6px;
-  }
-  #pwaInstallBtn.show { display: inline-flex; }
-  @media (max-width: 720px) {
-    #pwaInstallBtn { width: 32px; height: 32px; font-size: 15px; }
-  }
-</style>
-
-<div id="pwaGuideModal" style="display:none;position:fixed;inset:0;background:rgba(5,3,15,.85);backdrop-filter:blur(8px);z-index:10000;align-items:center;justify-content:center;padding:20px;">
-  <div style="background:#1a0b3d;border:1px solid rgba(168,85,247,.5);border-radius:18px;padding:26px 22px;max-width:400px;width:100%;color:#f5f3ff;font-family:'Segoe UI',Tahoma,sans-serif;position:relative;box-shadow:0 25px 60px rgba(0,0,0,.7);">
-    <button onclick="document.getElementById('pwaGuideModal').style.display='none'" style="position:absolute;top:12px;right:12px;background:none;border:none;color:#a8a3c9;font-size:22px;cursor:pointer;padding:4px 8px;">✕</button>
-    <div style="text-align:center;margin-bottom:20px;">
-      <div style="width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,#7c3aed,#a855f7);display:grid;place-items:center;font-size:32px;margin:0 auto 12px;">🎮</div>
-      <h2 style="margin:0 0 6px;font-size:18px;font-weight:900;">Install NEPPLAY</h2>
-      <p id="pwaGuideSub" style="color:#a8a3c9;font-size:13px;margin:0;">Add to your home screen</p>
-    </div>
-    <div id="pwaGuideSteps" style="background:rgba(15,8,35,.6);border-radius:12px;padding:16px 18px;"></div>
-  </div>
-</div>
-
-<script>
-(function(){
-  var deferredPrompt = null;
-  var DISMISS_KEY = 'nep_pwa_dismissed_v6';
-
-  if (window.matchMedia('(display-mode: standalone)').matches) return;
-  if (window.navigator.standalone === true) return;
-
-  try {
-    var d = localStorage.getItem(DISMISS_KEY);
-    if (d && (Date.now() - Number(d)) < 7 * 24 * 60 * 60 * 1000) return;
-  } catch(e) {}
-
-  var ua = navigator.userAgent;
-  var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  var isAndroid = /android/i.test(ua);
-  var isSafari = /^((?!chrome|android|crios|fxios).)*safari/i.test(ua);
-
-  function insertButton() {
-    if (document.getElementById('pwaInstallBtn')) return;
-    var btn = document.createElement('button');
-    btn.id = 'pwaInstallBtn';
-    btn.type = 'button';
-    btn.title = 'Install NEPPLAY App';
-    btn.innerHTML = '📥';
-    btn.setAttribute('onclick', 'pwaInstall()');
-    var nav = document.querySelector('.nav-links') || document.querySelector('nav');
-    if (nav) {
-      nav.insertBefore(btn, nav.firstChild);
-      setTimeout(function(){ btn.classList.add('show'); }, 100);
-    }
-  }
-
-  window.pwaInstall = function() {
-    if (deferredPrompt) {
-      deferredPrompt.prompt();
-      deferredPrompt.userChoice.then(function(choice){
-        if (choice.outcome === 'accepted') {
-          try { localStorage.setItem(DISMISS_KEY, String(Date.now())); } catch(e) {}
-          var b = document.getElementById('pwaInstallBtn');
-          if (b) b.style.display = 'none';
+            // 3. Set Names
+            display = profile.fullName || profile.username || profile.email || display;
+            currentUsername = profile.username || null;
         }
-        deferredPrompt = null;
-      });
-      return;
+    } catch (e) {
+        console.error("Error loading user data:", e);
     }
-    var sub = document.getElementById('pwaGuideSub');
-    var steps = document.getElementById('pwaGuideSteps');
-    var html = '';
-    if (isIOS) {
-      sub.textContent = 'Add to your home screen (Safari only)';
-      html = ''
-        + '<div style="display:flex;gap:12px;align-items:flex-start;margin-bottom:14px;">'
-        + '<div style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff;font-weight:900;font-size:14px;display:grid;place-items:center;flex-shrink:0;">1</div>'
-        + '<div><div style="font-weight:800;font-size:14px;">Tap Share button</div><div style="color:#a8a3c9;font-size:12px;line-height:1.5;">Bottom of Safari — square with up arrow</div></div>'
-        + '</div>'
-        + '<div style="display:flex;gap:12px;align-items:flex-start;margin-bottom:14px;">'
-        + '<div style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff;font-weight:900;font-size:14px;display:grid;place-items:center;flex-shrink:0;">2</div>'
-        + '<div><div style="font-weight:800;font-size:14px;">Tap "Add to Home Screen"</div><div style="color:#a8a3c9;font-size:12px;line-height:1.5;">Scroll in the menu</div></div>'
-        + '</div>'
-        + '<div style="display:flex;gap:12px;align-items:flex-start;">'
-        + '<div style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff;font-weight:900;font-size:14px;display:grid;place-items:center;flex-shrink:0;">3</div>'
-        + '<div><div style="font-weight:800;font-size:14px;">Tap Add</div><div style="color:#a8a3c9;font-size:12px;line-height:1.5;">Icon appears on home screen</div></div>'
-        + '</div>'
-        + (!isSafari ? '<div style="margin-top:12px;padding:10px 12px;background:rgba(251,191,36,.12);border-radius:8px;font-size:12px;color:#fde68a;">You are using Chrome. iOS only allows installs from Safari. Copy this link and open in Safari.</div>' : '');
-    } else if (isAndroid) {
-      sub.textContent = 'Add to your home screen (Chrome)';
-      html = ''
-        + '<div style="display:flex;gap:12px;align-items:flex-start;margin-bottom:14px;">'
-        + '<div style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff;font-weight:900;font-size:14px;display:grid;place-items:center;flex-shrink:0;">1</div>'
-        + '<div><div style="font-weight:800;font-size:14px;">Tap Chrome menu</div><div style="color:#a8a3c9;font-size:12px;line-height:1.5;">Three dots at top-right</div></div>'
-        + '</div>'
-        + '<div style="display:flex;gap:12px;align-items:flex-start;margin-bottom:14px;">'
-        + '<div style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff;font-weight:900;font-size:14px;display:grid;place-items:center;flex-shrink:0;">2</div>'
-        + '<div><div style="font-weight:800;font-size:14px;">Tap "Install app"</div><div style="color:#a8a3c9;font-size:12px;line-height:1.5;">Or "Add to Home screen" — scroll if needed</div></div>'
-        + '</div>'
-        + '<div style="display:flex;gap:12px;align-items:flex-start;">'
-        + '<div style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff;font-weight:900;font-size:14px;display:grid;place-items:center;flex-shrink:0;">3</div>'
-        + '<div><div style="font-weight:800;font-size:14px;">Tap Install</div><div style="color:#a8a3c9;font-size:12px;line-height:1.5;">NEPPLAY icon on home screen</div></div>'
-        + '</div>';
-    } else {
-      sub.textContent = 'Install as desktop app';
-      html = ''
-        + '<div style="display:flex;gap:12px;align-items:flex-start;">'
-        + '<div style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff;font-weight:900;font-size:14px;display:grid;place-items:center;flex-shrink:0;">1</div>'
-        + '<div><div style="font-weight:800;font-size:14px;">Chrome menu → Install NEPPLAY</div><div style="color:#a8a3c9;font-size:12px;line-height:1.5;">Or look for the install icon in the address bar</div></div>'
-        + '</div>';
-    }
-    steps.innerHTML = html;
-    document.getElementById('pwaGuideModal').style.display = 'flex';
-  };
 
-  window.addEventListener('beforeinstallprompt', function(e){
-    e.preventDefault();
-    deferredPrompt = e;
-    var b = document.getElementById('pwaInstallBtn');
-    if (b) b.classList.add('show');
-  });
+    // Update UI Names
+    if (avatar) avatar.textContent = (display[0] || "?").toUpperCase();
+    if (nameEl) nameEl.textContent = display;
+    if (welcomeNameEl) welcomeNameEl.textContent = display;
+});
 
-  window.addEventListener('appinstalled', function(){
-    try { localStorage.setItem(DISMISS_KEY, String(Date.now())); } catch(e) {}
-    var b = document.getElementById('pwaInstallBtn');
-    if (b) b.style.display = 'none';
-  });
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', insertButton);
-  } else {
-    insertButton();
-  }
-
-  setTimeout(insertButton, 1000);
-  setTimeout(insertButton, 3000);
-})();
-  window.buyStoreItem = async function(itemName, cost) {
+// ⭐ Coin Store Buying Logic
+window.buyStoreItem = async function(itemName, cost) {
   if (!confirm(`Buy ${itemName} for ${cost} coins?`)) return;
-  if (!currentUid) return alert("Please log in.");
+  if (!currentUid) return alert("Please log in first.");
 
   const userRef = doc(db, "users", currentUid);
   
@@ -2897,15 +2736,12 @@ if ('serviceWorker' in navigator) {
       return alert(`❌ Not enough coins! You need ${cost - currentCoins} more.`);
     }
 
-    // Deduct coins atomically
     await updateDoc(userRef, {
-      coinBalance: increment(-cost) // Using negative amount to deduct
+      coinBalance: increment(-cost)
     });
 
     alert(`✅ Success! You bought: ${itemName}. Please message the Admin on WhatsApp to claim your reward!`);
-    
-    // Refresh page to show new balance
-    setTimeout(() => window.location.reload(), 2000);
+    window.location.reload(); 
 
   } catch (err) {
     console.error(err);
