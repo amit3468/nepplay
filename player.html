@@ -17,7 +17,6 @@
         .avatar-ring { box-shadow: 0 0 0 4px #0f172a, 0 0 0 6px #3b82f6; }
         .badge-locked { background: rgba(51, 65, 85, 0.5); color: #64748b; }
         .badge-unlocked { background: linear-gradient(135deg, rgba(251, 191, 36, 0.25), rgba(236, 72, 153, 0.25)); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.5); box-shadow: 0 0 20px rgba(251, 191, 36, 0.2); }
-
         .floating-support { position: fixed; bottom: 24px; left: 24px; z-index: 100; }
         .support-btn { width: 56px; height: 56px; background: linear-gradient(135deg, #ec4899, #8b5cf6); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 24px; box-shadow: 0 8px 24px rgba(236, 72, 153, 0.4); cursor: pointer; transition: all 0.3s; animation: pulse-support 2s infinite; }
         .support-btn:hover { transform: scale(1.1); }
@@ -27,179 +26,45 @@
         .support-menu-item { display: flex; align-items: center; gap: 12px; padding: 12px 16px; color: #e2e8f0; text-decoration: none; transition: all 0.2s; border-bottom: 1px solid rgba(255, 255, 255, 0.05); font-size: 0.85rem; }
         .support-menu-item:last-child { border-bottom: none; }
         .support-menu-item:hover { background-color: rgba(59, 130, 246, 0.15); }
-        .support-menu-item.wa:hover { background-color: rgba(37, 211, 102, 0.15); }
-        .support-menu-item.pr:hover { background-color: rgba(139, 92, 246, 0.15); }
-
         .mobile-menu-toggle { display: flex; }
         @media (min-width: 768px) { .mobile-menu-toggle { display: none !important; } }
         .mobile-nav-menu { display: none; }
         .mobile-nav-menu.open { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: #1e293b; border-top: 1px solid rgba(255,255,255,0.1); padding: 12px; gap: 8px; z-index: 60; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
         @media (min-width: 768px) { .mobile-nav-menu { display: flex !important; flex-direction: row !important; position: static !important; background: transparent !important; border: none !important; padding: 0 !important; box-shadow: none !important; } }
-
         .empty-state-box { background: rgba(30, 41, 59, 0.5); border: 1px dashed rgba(148, 163, 184, 0.3); border-radius: 16px; padding: 30px 20px; text-align: center; }
-
-        .match-row {
-            display: flex; align-items: center; gap: 14px;
-            padding: 14px 18px; border-radius: 12px;
-            background: rgba(30, 41, 59, 0.6);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            transition: all 0.2s;
-        }
+        .match-row { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-radius: 12px; background: rgba(30, 41, 59, 0.6); border: 1px solid rgba(255, 255, 255, 0.06); transition: all 0.2s; }
         .match-row:hover { background: rgba(30, 41, 59, 0.9); border-color: rgba(59, 130, 246, 0.4); }
-
-        .skeleton {
-            background: linear-gradient(90deg, rgba(148,163,184,0.1) 25%, rgba(148,163,184,0.2) 50%, rgba(148,163,184,0.1) 75%);
-            background-size: 200% 100%;
-            animation: shimmer 1.5s infinite;
-            border-radius: 8px;
-        }
+        .skeleton { background: linear-gradient(90deg, rgba(148,163,184,0.1) 25%, rgba(148,163,184,0.2) 50%, rgba(148,163,184,0.1) 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; border-radius: 8px; }
         @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
-
-        .status-pill-mini {
-            display: inline-block;
-            padding: 2px 8px;
-            border-radius: 9999px;
-            font-size: 10px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .share-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: rgba(255,255,255,0.08);
-            border: 1px solid rgba(255,255,255,0.15);
-            color: #e2e8f0;
-            padding: 7px 14px;
-            border-radius: 8px;
-            font-size: 12px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.2s;
-            text-decoration: none;
-        }
+        .status-pill-mini { display: inline-block; padding: 2px 8px; border-radius: 9999px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+        .share-btn { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: #e2e8f0; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.2s; text-decoration: none; }
         .share-btn:hover { background: rgba(255,255,255,0.15); color: #fff; }
-        .share-btn.live {
-            background: linear-gradient(135deg, #dc2626, #991b1b);
-            border-color: #ef4444;
-            color: #fff;
-            animation: pulseLive 1.5s infinite;
-        }
-        @keyframes pulseLive {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(220,38,38,0.5); }
-            50% { box-shadow: 0 0 0 8px rgba(220,38,38,0); }
-        }
-
-        /* ===== EARNINGS PANEL ===== */
-        .earn-stat {
-            background: rgba(30, 41, 59, 0.6);
-            border-radius: 12px;
-            padding: 16px;
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            text-align: center;
-        }
-        .earn-stat-label {
-            font-size: 11px;
-            text-transform: uppercase;
-            letter-spacing: 0.6px;
-            color: #94a3b8;
-            font-weight: 700;
-            margin-bottom: 6px;
-        }
-        .earn-stat-value {
-            font-size: 22px;
-            font-weight: 900;
-            line-height: 1.1;
-        }
-        .earn-row {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 12px 14px;
-            border-radius: 10px;
-            background: rgba(30, 41, 59, 0.4);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            margin-bottom: 8px;
-        }
+        .share-btn.live { background: linear-gradient(135deg, #dc2626, #991b1b); border-color: #ef4444; color: #fff; animation: pulseLive 1.5s infinite; }
+        @keyframes pulseLive { 0%, 100% { box-shadow: 0 0 0 0 rgba(220,38,38,0.5); } 50% { box-shadow: 0 0 0 8px rgba(220,38,38,0); } }
+        .earn-stat { background: rgba(30, 41, 59, 0.6); border-radius: 12px; padding: 16px; border: 1px solid rgba(255, 255, 255, 0.06); text-align: center; }
+        .earn-stat-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; color: #94a3b8; font-weight: 700; margin-bottom: 6px; }
+        .earn-stat-value { font-size: 22px; font-weight: 900; line-height: 1.1; }
+        .earn-row { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 10px; background: rgba(30, 41, 59, 0.4); border: 1px solid rgba(255, 255, 255, 0.05); margin-bottom: 8px; }
         .earn-row:last-child { margin-bottom: 0; }
-        .earn-row .er-icon {
-            width: 36px; height: 36px;
-            flex-shrink: 0;
-            border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 15px;
-        }
+        .earn-row .er-icon { width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 15px; }
         .earn-row .er-body { flex: 1; min-width: 0; }
-        .earn-row .er-title {
-            color: #e2e8f0; font-size: 13px; font-weight: 700;
-            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-        }
-        .earn-row .er-sub {
-            color: #94a3b8; font-size: 11px; margin-top: 2px;
-        }
-        .earn-row .er-right {
-            text-align: right; flex-shrink: 0;
-        }
-        .earn-row .er-amt {
-            font-size: 14px; font-weight: 900;
-        }
-        .earn-row .er-status {
-            font-size: 10px;
-            font-weight: 700;
-            letter-spacing: 0.4px;
-            margin-top: 2px;
-            text-transform: uppercase;
-        }
-
-        /* ===== USER CHIP NAV ===== */
+        .earn-row .er-title { color: #e2e8f0; font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .earn-row .er-sub { color: #94a3b8; font-size: 11px; margin-top: 2px; }
+        .earn-row .er-right { text-align: right; flex-shrink: 0; }
+        .earn-row .er-amt { font-size: 14px; font-weight: 900; }
+        .earn-row .er-status { font-size: 10px; font-weight: 700; letter-spacing: 0.4px; margin-top: 2px; text-transform: uppercase; }
         .user-chip-wrap { position: relative; flex-shrink: 0; display: inline-block; }
         #chipToggle { position: absolute; opacity: 0; pointer-events: none; width: 0; height: 0; }
-        .user-chip {
-            display: flex; align-items: center; gap: 6px;
-            cursor: pointer; padding: 4px 8px 4px 4px;
-            border-radius: 999px;
-            background: rgba(124,58,237,.15);
-            border: 1px solid rgba(168,85,247,.35);
-            transition: background .2s;
-            user-select: none; -webkit-user-select: none;
-            -webkit-tap-highlight-color: rgba(168,85,247,.3);
-        }
+        .user-chip { display: flex; align-items: center; gap: 6px; cursor: pointer; padding: 4px 8px 4px 4px; border-radius: 999px; background: rgba(124,58,237,.15); border: 1px solid rgba(168,85,247,.35); transition: background .2s; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: rgba(168,85,247,.3); }
         .user-chip:hover { background: rgba(124,58,237,.3); }
         #chipToggle:checked ~ .user-chip { background: rgba(124,58,237,.35); }
-        .user-chip .avatar {
-            width: 28px; height: 28px; border-radius: 50%;
-            background: linear-gradient(135deg,#6d28d9,#a855f7);
-            display: grid; place-items: center;
-            font-weight: 700; font-size: .78rem;
-            color: #fff; flex-shrink: 0;
-        }
-        .user-chip .uname {
-            color: #f5f3ff; font-weight: 700; font-size: .78rem;
-            max-width: 90px; overflow: hidden;
-            text-overflow: ellipsis; white-space: nowrap;
-        }
+        .user-chip .avatar { width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg,#6d28d9,#a855f7); display: grid; place-items: center; font-weight: 700; font-size: .78rem; color: #fff; flex-shrink: 0; }
+        .user-chip .uname { color: #f5f3ff; font-weight: 700; font-size: .78rem; max-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .user-chip .caret { font-size: .5rem; color: #a8a3c9; transition: transform .2s; }
         #chipToggle:checked ~ .user-chip .caret { transform: rotate(180deg); }
-        .user-menu {
-            position: absolute; top: calc(100% + 8px); right: 0;
-            background: #1a0b3d; border: 1px solid rgba(168,85,247,.35);
-            border-radius: 12px; min-width: 210px; padding: 8px;
-            box-shadow: 0 12px 40px rgba(0,0,0,.55);
-            display: none; z-index: 100;
-        }
+        .user-menu { position: absolute; top: calc(100% + 8px); right: 0; background: #1a0b3d; border: 1px solid rgba(168,85,247,.35); border-radius: 12px; min-width: 210px; padding: 8px; box-shadow: 0 12px 40px rgba(0,0,0,.55); display: none; z-index: 100; }
         #chipToggle:checked ~ .user-menu { display: block; }
-        .user-menu a,
-        .user-menu .menu-btn {
-            display: flex; align-items: center; gap: 10px;
-            width: 100%; padding: 11px 14px;
-            border-radius: 8px; color: #e9e5ff;
-            text-decoration: none; font-size: .85rem;
-            font-weight: 600; background: none; border: 0;
-            text-align: left; cursor: pointer; font-family: inherit;
-            -webkit-tap-highlight-color: transparent;
-        }
+        .user-menu a, .user-menu .menu-btn { display: flex; align-items: center; gap: 10px; width: 100%; padding: 11px 14px; border-radius: 8px; color: #e9e5ff; text-decoration: none; font-size: .85rem; font-weight: 600; background: none; border: 0; text-align: left; cursor: pointer; font-family: inherit; -webkit-tap-highlight-color: transparent; }
         .user-menu a:hover, .user-menu .menu-btn:hover { background: rgba(124,58,237,.25); color: #fff; }
         .user-menu .divider { height: 1px; background: rgba(168,85,247,.25); margin: 6px 4px; display: block; }
         .user-menu .menu-btn.danger { color: #fca5a5; }
@@ -207,47 +72,23 @@
         .chip-backdrop { position: fixed; inset: 0; background: transparent; display: none; z-index: 90; }
         #chipToggle:checked ~ .chip-backdrop { display: block; }
         .user-chip, .user-menu { position: relative; z-index: 100; }
-
-        @media (max-width: 720px) {
-            .user-chip .uname { display: none; }
-            .user-chip { padding: 3px 6px 3px 3px; gap: 4px; }
-            .user-chip .avatar { width: 26px; height: 26px; font-size: .72rem; }
-            .user-menu { min-width: 180px; padding: 6px; max-width: calc(100vw - 20px); right: 0; }
-            .user-menu a, .user-menu .menu-btn { padding: 10px 12px; font-size: .82rem; }
-        }
+        @media (max-width: 720px) { .user-chip .uname { display: none; } .user-chip { padding: 3px 6px 3px 3px; gap: 4px; } .user-chip .avatar { width: 26px; height: 26px; font-size: .72rem; } .user-menu { min-width: 180px; padding: 6px; max-width: calc(100vw - 20px); right: 0; } .user-menu a, .user-menu .menu-btn { padding: 10px 12px; font-size: .82rem; } }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
-
     <div class="floating-support">
         <div id="supportMenu" class="support-menu">
-            <div class="p-3 border-b border-gray-700 bg-slate-800/50">
-                <p class="text-white font-bold text-sm">Need Help? 🆘</p>
-            </div>
-            <a href="https://wa.me/9779816023400?text=Hi." target="_blank" class="support-menu-item wa">
-                <div class="w-9 h-9 rounded-full bg-green-500/20 flex items-center justify-center flex-shrink-0"><i class="fa-brands fa-whatsapp text-green-400"></i></div>
-                <div><p class="text-sm font-bold">Chat Privately</p></div>
-            </a>
-            <a href="support.html" class="support-menu-item">
-                <div class="w-9 h-9 rounded-full bg-pink-500/20 flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-headset text-pink-400"></i></div>
-                <div><p class="text-sm font-bold">Support Page</p></div>
-            </a>
-            <a href="https://chat.whatsapp.com/https://chat.whatsapp.com/Itn4tQkyG9N4ilVk3ZMEaV" target="_blank" class="support-menu-item pr">
-                <div class="w-9 h-9 rounded-full bg-purple-500/20 flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-users text-purple-400"></i></div>
-                <div><p class="text-sm font-bold">Community</p></div>
-            </a>
+            <div class="p-3 border-b border-gray-700 bg-slate-800/50"><p class="text-white font-bold text-sm">Need Help? 🆘</p></div>
+            <a href="https://wa.me/9779816023400?text=Hi." target="_blank" class="support-menu-item wa"><div class="w-9 h-9 rounded-full bg-green-500/20 flex items-center justify-center flex-shrink-0"><i class="fa-brands fa-whatsapp text-green-400"></i></div><div><p class="text-sm font-bold">Chat Privately</p></div></a>
+            <a href="support.html" class="support-menu-item"><div class="w-9 h-9 rounded-full bg-pink-500/20 flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-headset text-pink-400"></i></div><div><p class="text-sm font-bold">Support Page</p></div></a>
+            <a href="https://chat.whatsapp.com/Itn4tQkyG9N4ilVk3ZMEaV" target="_blank" class="support-menu-item pr"><div class="w-9 h-9 rounded-full bg-purple-500/20 flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-users text-purple-400"></i></div><div><p class="text-sm font-bold">Community</p></div></a>
         </div>
         <div class="support-btn" onclick="toggleSupportMenu()"><i class="fa-solid fa-headset"></i></div>
     </div>
 
     <nav class="glass-panel w-full px-4 py-3 flex justify-between items-center sticky top-0 z-50 relative">
-        <div class="flex items-center gap-3 min-w-0">
-            <i class="fa-solid fa-gamepad text-blue-500 text-2xl flex-shrink-0"></i>
-            <span class="text-lg font-bold text-white whitespace-nowrap">Nepal Gaming</span>
-        </div>
-        <button onclick="toggleMobileNav()" class="mobile-menu-toggle text-white text-2xl p-1">
-            <i class="fa-solid fa-bars" id="hamburgerIcon"></i>
-        </button>
+        <div class="flex items-center gap-3 min-w-0"><i class="fa-solid fa-gamepad text-blue-500 text-2xl flex-shrink-0"></i><span class="text-lg font-bold text-white whitespace-nowrap">Nepal Gaming</span></div>
+        <button onclick="toggleMobileNav()" class="mobile-menu-toggle text-white text-2xl p-1"><i class="fa-solid fa-bars" id="hamburgerIcon"></i></button>
         <div id="mobileNav" class="mobile-nav-menu md:flex items-center gap-4 absolute md:static top-full left-0 right-0 md:bg-transparent bg-slate-900">
             <a href="index.html" class="text-sm text-gray-300 hover:text-white transition px-3 py-2 md:py-0 rounded hover:bg-gray-800 md:hover:bg-transparent">Home</a>
             <a href="tournaments.html" class="text-sm text-gray-300 hover:text-white transition px-3 py-2 md:py-0 rounded hover:bg-gray-800 md:hover:bg-transparent">Tournaments</a>
@@ -255,7 +96,6 @@
             <a href="leaderboard.html" class="text-sm text-gray-300 hover:text-white transition px-3 py-2 md:py-0 rounded hover:bg-gray-800 md:hover:bg-transparent">Leaderboard</a>
             <a href="teams.html" class="text-sm text-gray-300 hover:text-white transition px-3 py-2 md:py-0 rounded hover:bg-gray-800 md:hover:bg-transparent">Teams</a>
             <a href="support.html" class="text-sm text-gray-300 hover:text-white transition px-3 py-2 md:py-0 rounded hover:bg-gray-800 md:hover:bg-transparent">Support</a>
-
             <div class="user-chip-wrap">
                 <input type="checkbox" id="chipToggle" />
                 <label class="user-chip" for="chipToggle">
@@ -278,7 +118,6 @@
     <main class="flex-grow">
         <div class="profile-banner"></div>
         <div class="container mx-auto px-4 sm:px-6 -mt-20 sm:-mt-24 relative z-10">
-
             <div id="profile-loading" class="flex flex-col md:flex-row items-center md:items-end gap-4 sm:gap-6 mb-6">
                 <div class="skeleton w-24 h-24 sm:w-32 sm:h-32 rounded-full flex-shrink-0"></div>
                 <div class="flex-grow text-center md:text-left space-y-2">
@@ -288,31 +127,17 @@
             </div>
 
             <div id="profile-notfound" class="hidden flex flex-col items-center text-center mb-6">
-                <div class="w-24 h-24 sm:w-32 sm:h-32 rounded-full bg-slate-700 flex items-center justify-center avatar-ring flex-shrink-0 mb-4">
-                    <i class="fa-solid fa-user-slash text-4xl sm:text-5xl text-gray-500"></i>
-                </div>
+                <div class="w-24 h-24 sm:w-32 sm:h-32 rounded-full bg-slate-700 flex items-center justify-center avatar-ring flex-shrink-0 mb-4"><i class="fa-solid fa-user-slash text-4xl sm:text-5xl text-gray-500"></i></div>
                 <h1 class="text-2xl sm:text-3xl font-bold text-white mb-2">Player Not Found</h1>
                 <p class="text-gray-400 text-sm mb-5 max-w-md">We couldn't find a player with that ID or username.</p>
-                <div class="flex flex-wrap gap-3 justify-center">
-                    <a href="leaderboard.html" class="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-bold py-3 px-6 rounded-lg transition inline-flex items-center gap-2 text-sm">
-                        <i class="fa-solid fa-ranking-star"></i> View Leaderboard
-                    </a>
-                </div>
             </div>
 
             <div id="profile-logged-out" class="hidden flex flex-col items-center text-center mb-6">
-                <div class="w-24 h-24 sm:w-32 sm:h-32 rounded-full bg-slate-700 flex items-center justify-center avatar-ring flex-shrink-0 mb-4">
-                    <i class="fa-solid fa-user text-4xl sm:text-5xl text-gray-500"></i>
-                </div>
+                <div class="w-24 h-24 sm:w-32 sm:h-32 rounded-full bg-slate-700 flex items-center justify-center avatar-ring flex-shrink-0 mb-4"><i class="fa-solid fa-user text-4xl sm:text-5xl text-gray-500"></i></div>
                 <h1 class="text-2xl sm:text-3xl font-bold text-white mb-2">Your Player Profile</h1>
                 <p class="text-gray-400 text-sm mb-5 max-w-md">Log in to see your stats, earnings, and match history — or open any player's profile with their link.</p>
                 <div class="flex flex-wrap gap-3 justify-center">
-                    <a href="member.html" class="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-bold py-3 px-6 rounded-lg transition inline-flex items-center gap-2 text-sm">
-                        <i class="fa-solid fa-right-to-bracket"></i> Log In
-                    </a>
-                    <a href="register.html" class="glass-panel hover:bg-gray-800/50 text-white font-bold py-3 px-6 rounded-lg transition inline-flex items-center gap-2 text-sm">
-                        <i class="fa-solid fa-user-plus"></i> Register
-                    </a>
+                    <a href="member.html" class="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-bold py-3 px-6 rounded-lg transition inline-flex items-center gap-2 text-sm"><i class="fa-solid fa-right-to-bracket"></i> Log In</a>
                 </div>
             </div>
 
@@ -321,9 +146,7 @@
                 <div class="flex-grow text-center md:text-left">
                     <div class="flex items-center gap-2 justify-center md:justify-start flex-wrap mb-2">
                         <h1 id="profile-name" class="text-2xl sm:text-3xl font-bold text-white">Player</h1>
-                        <span id="profile-rank-pill" class="bg-blue-500/20 border border-blue-500/40 text-blue-400 text-xs font-bold px-3 py-1 rounded-full">
-                            <i class="fa-solid fa-gamepad mr-1"></i> Player
-                        </span>
+                        <span id="profile-rank-pill" class="bg-blue-500/20 border border-blue-500/40 text-blue-400 text-xs font-bold px-3 py-1 rounded-full"><i class="fa-solid fa-gamepad mr-1"></i> Player</span>
                     </div>
                     <p id="profile-email" class="text-gray-400 text-sm mb-1">—</p>
                     <p id="profile-since" class="text-xs text-gray-500">—</p>
@@ -354,37 +177,37 @@
                     <p id="stat-winrate-sub" class="text-xs text-gray-600 mt-1">—</p>
                 </div>
             </div>
+
             <!-- ⭐ NEP COIN WALLET TRACKER -->
-<div style="background: linear-gradient(135deg, rgba(251,191,36,.15), rgba(20,12,45,.95)); border: 2px solid rgba(251,191,36,.6); border-radius: 18px; padding: 24px; margin-bottom: 26px;">
-  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 15px;">
-    <div>
-      <h2 style="font-size: 1.2rem; font-weight: 900; color: #fbbf24; margin: 0;">🪙 My NEP Coins</h2>
-      <p style="font-size: 0.85rem; color: #a8a3c9; margin-top: 4px;">Track your earnings and spending</p>
-    </div>
-    <div style="text-align: right; background: rgba(0,0,0,0.3); padding: 10px 20px; border-radius: 12px; border: 1px solid rgba(251,191,36,.3);">
-      <div style="font-size: 0.75rem; color: #a8a3c9; text-transform: uppercase; font-weight: 800;">Current Balance</div>
-      <div id="profileCoinBalance" style="font-size: 2rem; font-weight: 900; color: #fff; line-height: 1;">0</div>
-    </div>
-  </div>
+            <div id="profileCoinTracker" class="hidden" style="background: linear-gradient(135deg, rgba(251,191,36,.15), rgba(20,12,45,.95)); border: 2px solid rgba(251,191,36,.6); border-radius: 18px; padding: 24px; margin-bottom: 26px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 15px;">
+                <div>
+                  <h2 style="font-size: 1.2rem; font-weight: 900; color: #fbbf24; margin: 0;">🪙 My NEP Coins</h2>
+                  <p style="font-size: 0.85rem; color: #a8a3c9; margin-top: 4px;">Track your earnings and spending</p>
+                </div>
+                <div style="text-align: right; background: rgba(0,0,0,0.3); padding: 10px 20px; border-radius: 12px; border: 1px solid rgba(251,191,36,.3);">
+                  <div style="font-size: 0.75rem; color: #a8a3c9; text-transform: uppercase; font-weight: 800;">Current Balance</div>
+                  <div id="profileCoinBalance" style="font-size: 2rem; font-weight: 900; color: #fff; line-height: 1;">0</div>
+                </div>
+              </div>
 
-  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px;">
-    <div style="background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.3); padding: 12px; border-radius: 10px; text-align: center;">
-      <div style="font-size: 0.75rem; color: #4ade80; font-weight: 800;">TOTAL EARNED</div>
-      <div id="profileCoinEarned" style="font-size: 1.3rem; font-weight: 900; color: #fff;">0</div>
-    </div>
-    <div style="background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3); padding: 12px; border-radius: 10px; text-align: center;">
-      <div style="font-size: 0.75rem; color: #fca5a5; font-weight: 800;">TOTAL SPENT</div>
-      <div id="profileCoinSpent" style="font-size: 1.3rem; font-weight: 900; color: #fff;">0</div>
-    </div>
-  </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px;">
+                <div style="background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.3); padding: 12px; border-radius: 10px; text-align: center;">
+                  <div style="font-size: 0.75rem; color: #4ade80; font-weight: 800;">TOTAL EARNED</div>
+                  <div id="profileCoinEarned" style="font-size: 1.3rem; font-weight: 900; color: #fff;">0</div>
+                </div>
+                <div style="background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3); padding: 12px; border-radius: 10px; text-align: center;">
+                  <div style="font-size: 0.75rem; color: #fca5a5; font-weight: 800;">TOTAL SPENT</div>
+                  <div id="profileCoinSpent" style="font-size: 1.3rem; font-weight: 900; color: #fff;">0</div>
+                </div>
+              </div>
 
-  <h3 style="font-size: 0.95rem; font-weight: 800; color: #fff; margin-bottom: 10px;">Recent Transactions</h3>
-  <div id="profileCoinHistory" style="display: flex; flex-direction: column; gap: 8px;">
-    <div style="text-align: center; color: #6b7280; font-size: 0.85rem; padding: 10px;">Loading history...</div>
-  </div>
-</div>
+              <h3 style="font-size: 0.95rem; font-weight: 800; color: #fff; margin-bottom: 10px;">Recent Transactions</h3>
+              <div id="profileCoinHistory" style="display: flex; flex-direction: column; gap: 8px;">
+                <div style="text-align: center; color: #6b7280; font-size: 0.85rem; padding: 10px;">Loading history...</div>
+              </div>
+            </div>
 
-            <!-- ⭐ REFER & EARN CARD — own profile only -->
             <div id="profile-refCard" class="hidden glass-panel rounded-xl p-5 sm:p-6 mb-6">
                 <div class="flex items-center gap-3 mb-4 flex-wrap">
                     <div class="w-11 h-11 rounded-lg flex items-center justify-center text-xl flex-shrink-0" style="background:linear-gradient(135deg,#7c3aed,#a855f7);box-shadow:0 6px 18px rgba(124,58,237,.4);">🤝</div>
@@ -393,7 +216,6 @@
                         <p class="text-xs text-gray-400">Invite friends · Earn Rs 20 per paid signup</p>
                     </div>
                 </div>
-
                 <div class="rounded-lg p-4 mb-4" style="background:rgba(15,8,35,.55);">
                     <ol class="text-sm leading-7 text-purple-100" style="padding-left:18px;">
                         <li>Share your link with a friend</li>
@@ -401,87 +223,45 @@
                         <li>You get <b style="color:#fbbf24;">Rs 20</b> in your earnings</li>
                     </ol>
                 </div>
-
                 <div class="rounded-lg p-3 mb-3 flex items-center gap-3" style="background:rgba(15,8,35,.75);border:1px dashed rgba(168,85,247,.5);">
                     <input type="text" id="p-refLink" readonly class="flex-1 bg-transparent text-white text-xs font-mono outline-none truncate" value="Loading..." />
                 </div>
-
                 <div class="flex gap-3 flex-wrap">
                     <button id="p-refCopy" class="flex-1 min-w-[130px] py-2.5 rounded-lg font-bold text-sm text-white transition" style="background:linear-gradient(135deg,#7c3aed,#a855f7);box-shadow:0 6px 18px rgba(124,58,237,.4);" onclick="copyRefLink()">📋 Copy Link</button>
                     <a id="p-refWa" href="#" target="_blank" rel="noopener" class="flex-1 min-w-[130px] py-2.5 rounded-lg font-bold text-sm text-center text-white transition" style="background:linear-gradient(135deg,#25d366,#16a34a);box-shadow:0 6px 18px rgba(37,211,102,.35);">💬 Share on WhatsApp</a>
                 </div>
-
                 <div class="mt-4 text-sm text-purple-200 flex gap-5 flex-wrap">
                     <span>Referrals: <b id="p-refCount" style="color:#fbbf24;">0</b></span>
                     <span>Earned: <b id="p-refEarned" style="color:#fbbf24;">Rs. 0</b></span>
                 </div>
             </div>
 
-            <!-- EARNINGS PANEL — only visible on OWN profile -->
             <div id="profile-earnings" class="hidden glass-panel rounded-xl p-5 sm:p-6 mb-6">
                 <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
-                    <h2 class="text-lg font-bold text-white">
-                        <i class="fa-solid fa-sack-dollar text-green-400 mr-2"></i>My Earnings
-                    </h2>
+                    <h2 class="text-lg font-bold text-white"><i class="fa-solid fa-sack-dollar text-green-400 mr-2"></i>My Earnings</h2>
                     <span class="text-xs text-gray-500">Only visible to you</span>
                 </div>
-
                 <div class="grid grid-cols-3 gap-3 mb-5">
-                    <div class="earn-stat">
-                        <div class="earn-stat-label">Total Won</div>
-                        <div id="earn-total" class="earn-stat-value text-green-400">Rs. 0</div>
-                    </div>
-                    <div class="earn-stat">
-                        <div class="earn-stat-label">Pending</div>
-                        <div id="earn-pending" class="earn-stat-value text-yellow-400">Rs. 0</div>
-                    </div>
-                    <div class="earn-stat">
-                        <div class="earn-stat-label">Paid</div>
-                        <div id="earn-paid" class="earn-stat-value text-blue-400">Rs. 0</div>
-                    </div>
+                    <div class="earn-stat"><div class="earn-stat-label">Total Won</div><div id="earn-total" class="earn-stat-value text-green-400">Rs. 0</div></div>
+                    <div class="earn-stat"><div class="earn-stat-label">Pending</div><div id="earn-pending" class="earn-stat-value text-yellow-400">Rs. 0</div></div>
+                    <div class="earn-stat"><div class="earn-stat-label">Paid</div><div id="earn-paid" class="earn-stat-value text-blue-400">Rs. 0</div></div>
                 </div>
-
-                <h3 class="text-sm font-bold text-white mb-3 flex items-center gap-2">
-                    <i class="fa-solid fa-clock-rotate-left text-purple-400"></i> Recent Activity
-                </h3>
-
+                <h3 class="text-sm font-bold text-white mb-3 flex items-center gap-2"><i class="fa-solid fa-clock-rotate-left text-purple-400"></i> Recent Activity</h3>
                 <div id="earn-list"></div>
-                <div id="earn-empty" class="hidden empty-state-box">
-                    <i class="fa-solid fa-sack-dollar text-4xl text-gray-600 mb-3"></i>
-                    <p class="text-white font-bold mb-1">No earnings yet</p>
-                    <p class="text-sm text-gray-400">Win a tournament or refer a friend to start earning.</p>
-                </div>
+                <div id="earn-empty" class="hidden empty-state-box"><i class="fa-solid fa-sack-dollar text-4xl text-gray-600 mb-3"></i><p class="text-white font-bold mb-1">No earnings yet</p><p class="text-sm text-gray-400">Win a tournament or refer a friend to start earning.</p></div>
             </div>
 
-            <!-- ACHIEVEMENTS -->
             <div id="profile-achievements" class="hidden glass-panel rounded-xl p-5 sm:p-6 mb-6">
                 <h2 class="text-lg font-bold text-white mb-4"><i class="fa-solid fa-medal text-yellow-500 mr-2"></i>Achievements</h2>
                 <p class="text-xs text-gray-500 mb-4">Unlock badges as you compete in tournaments</p>
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                    <div id="ach-king" class="text-center p-3 rounded-lg badge-locked transition">
-                        <i class="fa-solid fa-crown text-2xl mb-2"></i>
-                        <p class="text-xs font-bold">Tournament King</p>
-                        <p class="text-[10px] opacity-70">10+ wins</p>
-                    </div>
-                    <div id="ach-fire" class="text-center p-3 rounded-lg badge-locked transition">
-                        <i class="fa-solid fa-fire text-2xl mb-2"></i>
-                        <p class="text-xs font-bold">On Fire</p>
-                        <p class="text-[10px] opacity-70">3+ wins</p>
-                    </div>
-                    <div id="ach-bolt" class="text-center p-3 rounded-lg badge-locked transition">
-                        <i class="fa-solid fa-bolt text-2xl mb-2"></i>
-                        <p class="text-xs font-bold">Speed Demon</p>
-                        <p class="text-[10px] opacity-70">5+ tournaments</p>
-                    </div>
-                    <div id="ach-shield" class="text-center p-3 rounded-lg badge-locked transition">
-                        <i class="fa-solid fa-shield-halved text-2xl mb-2"></i>
-                        <p class="text-xs font-bold">Survivor</p>
-                        <p class="text-[10px] opacity-70">Join 1st tournament</p>
-                    </div>
+                    <div id="ach-king" class="text-center p-3 rounded-lg badge-locked transition"><i class="fa-solid fa-crown text-2xl mb-2"></i><p class="text-xs font-bold">Tournament King</p><p class="text-[10px] opacity-70">10+ wins</p></div>
+                    <div id="ach-fire" class="text-center p-3 rounded-lg badge-locked transition"><i class="fa-solid fa-fire text-2xl mb-2"></i><p class="text-xs font-bold">On Fire</p><p class="text-[10px] opacity-70">3+ wins</p></div>
+                    <div id="ach-bolt" class="text-center p-3 rounded-lg badge-locked transition"><i class="fa-solid fa-bolt text-2xl mb-2"></i><p class="text-xs font-bold">Speed Demon</p><p class="text-[10px] opacity-70">5+ tournaments</p></div>
+                    <div id="ach-shield" class="text-center p-3 rounded-lg badge-locked transition"><i class="fa-solid fa-shield-halved text-2xl mb-2"></i><p class="text-xs font-bold">Survivor</p><p class="text-[10px] opacity-70">Join 1st tournament</p></div>
                 </div>
             </div>
 
-            <!-- RECENT MATCHES -->
             <div id="profile-matches" class="hidden glass-panel rounded-xl overflow-hidden mb-6">
                 <div class="p-4 sm:p-6 border-b border-gray-700 flex justify-between items-center">
                     <h2 class="text-lg font-bold text-white"><i class="fa-solid fa-clock-rotate-left text-purple-500 mr-2"></i>Recent Matches</h2>
@@ -492,96 +272,44 @@
                     <i class="fa-solid fa-gamepad text-4xl text-gray-600 mb-3"></i>
                     <p class="text-white font-bold mb-1">No matches yet</p>
                     <p class="text-sm text-gray-400 mb-4">Match history will appear here after their first tournament.</p>
-                    <a href="tournaments.html" class="inline-block bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-bold py-2.5 px-6 rounded-lg transition text-sm">
-                        <i class="fa-solid fa-gamepad mr-2"></i> Browse Tournaments
-                    </a>
+                    <a href="tournaments.html" class="inline-block bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-bold py-2.5 px-6 rounded-lg transition text-sm"><i class="fa-solid fa-gamepad mr-2"></i> Browse Tournaments</a>
                 </div>
             </div>
-
         </div>
     </main>
 
     <footer class="glass-panel w-full p-5 sm:p-6 mt-8">
         <div class="container mx-auto max-w-6xl flex flex-col md:flex-row justify-between items-center gap-4">
-            <div class="flex items-center gap-2">
-                <i class="fa-solid fa-gamepad text-blue-500 text-xl"></i>
-                <span class="font-bold text-white">Nepal Gaming</span>
-            </div>
+            <div class="flex items-center gap-2"><i class="fa-solid fa-gamepad text-blue-500 text-xl"></i><span class="font-bold text-white">Nepal Gaming</span></div>
             <div class="text-xs sm:text-sm text-gray-500">© 2026 Nepal Gaming. All rights reserved.</div>
         </div>
     </footer>
 
     <script>
-        function toggleMobileNav() {
-            const nav = document.getElementById('mobileNav');
-            const icon = document.getElementById('hamburgerIcon');
-            nav.classList.toggle('open');
-            icon.className = nav.classList.contains('open') ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
-        }
+        function toggleMobileNav() { const nav = document.getElementById('mobileNav'); const icon = document.getElementById('hamburgerIcon'); nav.classList.toggle('open'); icon.className = nav.classList.contains('open') ? 'fa-solid fa-xmark' : 'fa-solid fa-bars'; }
         function toggleSupportMenu() { document.getElementById('supportMenu').classList.toggle('open'); }
-        document.addEventListener('click', function(e) {
-            const menu = document.getElementById('supportMenu');
-            const btn = document.querySelector('.support-btn');
-            if (menu && btn && !menu.contains(e.target) && !btn.contains(e.target)) menu.classList.remove('open');
-        });
-
+        document.addEventListener('click', function(e) { const menu = document.getElementById('supportMenu'); const btn = document.querySelector('.support-btn'); if (menu && btn && !menu.contains(e.target) && !btn.contains(e.target)) menu.classList.remove('open'); });
         (function () {
             var logoutBtn = document.getElementById("logoutBtn");
             if (logoutBtn) {
                 logoutBtn.addEventListener("click", function (e) {
                     e.preventDefault(); e.stopPropagation();
                     if (!confirm("Logout now?")) return;
-                    import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js")
-                        .then(function (a) {
-                            return import("https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js")
-                                .then(function (b) {
-                                    var cfg = {
-                                        apiKey: "AIzaSyDydTDF5_DOC3BDH6YAbkcNu_NT0qmRcTc",
-                                        authDomain: "nepplaygaming.firebaseapp.com",
-                                        projectId: "nepplaygaming",
-                                        storageBucket: "nepplaygaming.firebasestorage.app",
-                                        messagingSenderId: "893565645520",
-                                        appId: "1:893565645520:web:09d4cb4069dae55d6ee4d5"
-                                    };
-                                    var app = a.getApp ? a.getApp() : a.initializeApp(cfg);
-                                    return b.signOut(b.getAuth(app));
-                                });
-                        })
-                        .catch(function () {})
-                        .finally(function () { window.location.href = "/login.html"; });
+                    import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js").then(function (a) { return import("https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js").then(function (b) { var cfg = { apiKey: "AIzaSyDydTDF5_DOC3BDH6YAbkcNu_NT0qmRcTc", authDomain: "nepplaygaming.firebaseapp.com", projectId: "nepplaygaming", storageBucket: "nepplaygaming.firebasestorage.app", messagingSenderId: "893565645520", appId: "1:893565645520:web:09d4cb4069dae55d6ee4d5" }; var app = a.getApp ? a.getApp() : a.initializeApp(cfg); return b.signOut(b.getAuth(app)); }); }).catch(function () {}).finally(function () { window.location.href = "/login.html"; });
                 });
             }
         })();
-
-        // ⭐ Copy referral link
         window.copyRefLink = function() {
-            const inp = document.getElementById('p-refLink');
-            if (!inp) return;
-            const btn = document.getElementById('p-refCopy');
-            const orig = btn.textContent;
-            const doDone = () => {
-                btn.textContent = '✅ Copied!';
-                btn.style.background = 'linear-gradient(135deg,#22c55e,#16a34a)';
-                setTimeout(() => {
-                    btn.textContent = orig;
-                    btn.style.background = 'linear-gradient(135deg,#7c3aed,#a855f7)';
-                }, 1600);
-            };
-            if (navigator.clipboard) {
-                navigator.clipboard.writeText(inp.value).then(doDone).catch(() => {
-                    inp.select();
-                    try { document.execCommand('copy'); doDone(); } catch (e) {}
-                });
-            } else {
-                inp.select();
-                try { document.execCommand('copy'); doDone(); } catch (e) {}
-            }
+            const inp = document.getElementById('p-refLink'); if (!inp) return;
+            const btn = document.getElementById('p-refCopy'); const orig = btn.textContent;
+            const doDone = () => { btn.textContent = '✅ Copied!'; btn.style.background = 'linear-gradient(135deg,#22c55e,#16a34a)'; setTimeout(() => { btn.textContent = orig; btn.style.background = 'linear-gradient(135deg,#7c3aed,#a855f7)'; }, 1600); };
+            if (navigator.clipboard) { navigator.clipboard.writeText(inp.value).then(doDone).catch(() => { inp.select(); try { document.execCommand('copy'); doDone(); } catch (e) {} }); } else { inp.select(); try { document.execCommand('copy'); doDone(); } catch (e) {} }
         };
     </script>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-        import { getFirestore, doc, getDoc, collection, query, where, getDocs, limit }
+        import { getFirestore, doc, getDoc, collection, query, where, getDocs, limit, orderBy }
             from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
         import { getAuth, onAuthStateChanged }
             from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
@@ -594,61 +322,6 @@
             messagingSenderId: "893565645520",
             appId: "1:893565645520:web:09d4cb4069dae55d6ee4d5"
         };
-                // ⭐ Fetch Coin Data
-        const coinBal = Number(profileData.coinBalance || 0);
-        document.getElementById('profileCoinBalance').textContent = coinBal.toLocaleString();
-
-        // Fetch Coin Ledger History
-        try {
-            const { query, collection, where, orderBy, getDocs } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js");
-            const ledgerQuery = query(
-                collection(db, 'coin_ledger'),
-                where('userId', '==', user.uid),
-                orderBy('createdAt', 'desc'),
-                limit(15)
-            );
-            const ledgerSnap = await getDocs(ledgerQuery);
-            
-            let totalEarned = 0;
-            let totalSpent = 0;
-            let historyHTML = '';
-
-            if (ledgerSnap.empty) {
-                document.getElementById('profileCoinHistory').innerHTML = '<div style="text-align: center; color: #6b7280; font-size: 0.85rem; padding: 10px;">No transactions yet. Play a match to earn coins!</div>';
-            } else {
-                ledgerSnap.forEach(doc => {
-                    const tx = doc.data();
-                    const amount = Number(tx.amount || 0);
-                    const isPositive = amount > 0;
-                    
-                    if (isPositive) totalEarned += amount;
-                    else totalSpent += Math.abs(amount);
-
-                    // Format date
-                    const dateStr = tx.createdAt?.toDate ? tx.createdAt.toDate().toLocaleDateString('en-GB', { day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit' }) : 'Just now';
-                    
-                    historyHTML += `
-                        <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.03); padding: 10px 14px; border-radius: 8px; border-left: 3px solid ${isPositive ? '#4ade80' : '#ef4444'};">
-                            <div>
-                                <div style="font-weight: 800; color: #fff; font-size: 0.85rem;">${tx.description || tx.type}</div>
-                                <div style="font-size: 0.7rem; color: #9ca3af;">${dateStr}</div>
-                            </div>
-                            <div style="font-weight: 900; font-size: 1rem; color: ${isPositive ? '#4ade80' : '#fca5a5'};">
-                                ${isPositive ? '+' : ''}${amount.toLocaleString()}
-                            </div>
-                        </div>
-                    `;
-                });
-                document.getElementById('profileCoinHistory').innerHTML = historyHTML;
-            }
-
-            document.getElementById('profileCoinEarned').textContent = totalEarned.toLocaleString();
-            document.getElementById('profileCoinSpent').textContent = totalSpent.toLocaleString();
-
-        } catch (e) {
-            console.log("Coin ledger error (safe to ignore if empty):", e);
-            document.getElementById('profileCoinHistory').innerHTML = '<div style="text-align: center; color: #6b7280; font-size: 0.85rem;">History unavailable.</div>';
-        }
 
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
@@ -663,6 +336,7 @@
         const matchesBox = document.getElementById('profile-matches');
         const earnBox    = document.getElementById('profile-earnings');
         const refCardBox = document.getElementById('profile-refCard');
+        const coinBox    = document.getElementById('profileCoinTracker');
 
         const params = new URLSearchParams(window.location.search);
         const urlUid = params.get('uid');
@@ -673,33 +347,17 @@
         let viewerUid = null;
         let isSelf = false;
 
-        function escapeHtml(s) {
-            return String(s || '').replace(/[&<>"']/g, c => ({
-                '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-            }[c]));
-        }
-        function fmtDate(ts) {
-            if (!ts) return '—';
-            const d = ts.seconds ? new Date(ts.seconds * 1000) : new Date(ts);
-            if (isNaN(d.getTime())) return '—';
-            return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-        }
+        function escapeHtml(s) { return String(s || '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
+        function fmtDate(ts) { if (!ts) return '—'; const d = ts.seconds ? new Date(ts.seconds * 1000) : new Date(ts); if (isNaN(d.getTime())) return '—'; return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); }
         function fmtRs(n) { return 'Rs. ' + (Number(n) || 0).toLocaleString(); }
 
         onAuthStateChanged(auth, async (user) => {
             viewerUid = user ? user.uid : null;
-
             const chipAvatar = document.getElementById('userAvatar');
             const chipName = document.getElementById('userName');
             if (user) {
                 let meName = user.email || user.uid || 'Member';
-                try {
-                    const meSnap = await getDoc(doc(db, 'users', user.uid));
-                    if (meSnap.exists()) {
-                        const me = meSnap.data();
-                        meName = me.fullName || me.username || me.email || meName;
-                    }
-                } catch (e) {}
+                try { const meSnap = await getDoc(doc(db, 'users', user.uid)); if (meSnap.exists()) { const me = meSnap.data(); meName = me.fullName || me.username || me.email || meName; } } catch (e) {}
                 if (chipAvatar) chipAvatar.textContent = (meName[0] || '?').toUpperCase();
                 if (chipName) chipName.textContent = meName;
             } else {
@@ -724,11 +382,7 @@
         async function loadByUrl() {
             try {
                 if (!viewedUid && urlUsername) {
-                    const uSnap = await getDocs(query(
-                        collection(db, 'users'),
-                        where('username', '==', urlUsername),
-                        limit(1)
-                    ));
+                    const uSnap = await getDocs(query(collection(db, 'users'), where('username', '==', urlUsername), limit(1)));
                     if (uSnap.empty) { showNotFound(); return; }
                     viewedUid = uSnap.docs[0].id;
                 }
@@ -741,14 +395,8 @@
         }
 
         function showNotFound() {
-            loading.classList.add('hidden');
-            notFound.classList.remove('hidden');
-            header.classList.add('hidden');
-            statsBox.classList.add('hidden');
-            achBox.classList.add('hidden');
-            matchesBox.classList.add('hidden');
-            earnBox.classList.add('hidden');
-            refCardBox.classList.add('hidden');
+            loading.classList.add('hidden'); notFound.classList.remove('hidden'); header.classList.add('hidden'); statsBox.classList.add('hidden'); achBox.classList.add('hidden'); matchesBox.classList.add('hidden'); earnBox.classList.add('hidden'); refCardBox.classList.add('hidden');
+            if (coinBox) coinBox.classList.add('hidden');
         }
 
         async function loadProfile() {
@@ -770,17 +418,10 @@
             document.getElementById('profile-name').textContent = displayName;
 
             const emailEl = document.getElementById('profile-email');
-            if (isSelf) {
-                emailEl.textContent = profile.email || '—';
-            } else {
-                emailEl.textContent = '@' + (profile.username || 'player');
-            }
+            if (isSelf) { emailEl.textContent = profile.email || '—'; } else { emailEl.textContent = '@' + (profile.username || 'player'); }
             emailEl.style.display = '';
 
-            document.getElementById('profile-since').textContent = profile.createdAt
-                ? 'Joined ' + fmtDate(profile.createdAt)
-                : 'NEPPLAY member';
-
+            document.getElementById('profile-since').textContent = profile.createdAt ? 'Joined ' + fmtDate(profile.createdAt) : 'NEPPLAY member';
             document.getElementById('profile-rank-pill').innerHTML = '<i class="fa-solid fa-gamepad mr-1"></i> Player';
 
             buildProfileActions();
@@ -789,20 +430,61 @@
             header.classList.remove('hidden');
             header.classList.add('flex');
 
+            // ⭐ Load Coin Data (Works for own profile and public profiles)
+            if (coinBox) {
+                coinBox.classList.remove('hidden');
+                const coinBal = Number(profile.coinBalance || 0);
+                document.getElementById('profileCoinBalance').textContent = coinBal.toLocaleString();
+
+                try {
+                    const ledgerQuery = query(collection(db, 'coin_ledger'), where('userId', '==', viewedUid), orderBy('createdAt', 'desc'), limit(15));
+                    const ledgerSnap = await getDocs(ledgerQuery);
+                    
+                    let totalEarned = 0;
+                    let totalSpent = 0;
+                    let historyHTML = '';
+
+                    if (ledgerSnap.empty) {
+                        document.getElementById('profileCoinHistory').innerHTML = '<div style="text-align: center; color: #6b7280; font-size: 0.85rem; padding: 10px;">No transactions yet. Play a match to earn coins!</div>';
+                    } else {
+                        ledgerSnap.forEach(doc => {
+                            const tx = doc.data();
+                            const amount = Number(tx.amount || 0);
+                            const isPositive = amount > 0;
+                            
+                            if (isPositive) totalEarned += amount;
+                            else totalSpent += Math.abs(amount);
+
+                            const dateStr = tx.createdAt?.toDate ? tx.createdAt.toDate().toLocaleDateString('en-GB', { day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit' }) : 'Just now';
+                            
+                            historyHTML += `
+                                <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.03); padding: 10px 14px; border-radius: 8px; border-left: 3px solid ${isPositive ? '#4ade80' : '#ef4444'};">
+                                    <div>
+                                        <div style="font-weight: 800; color: #fff; font-size: 0.85rem;">${tx.description || tx.type}</div>
+                                        <div style="font-size: 0.7rem; color: #9ca3af;">${dateStr}</div>
+                                    </div>
+                                    <div style="font-weight: 900; font-size: 1rem; color: ${isPositive ? '#4ade80' : '#fca5a5'};">
+                                        ${isPositive ? '+' : ''}${amount.toLocaleString()}
+                                    </div>
+                                </div>
+                            `;
+                        });
+                        document.getElementById('profileCoinHistory').innerHTML = historyHTML;
+                    }
+                    document.getElementById('profileCoinEarned').textContent = totalEarned.toLocaleString();
+                    document.getElementById('profileCoinSpent').textContent = totalSpent.toLocaleString();
+                } catch (e) {
+                    console.log("Coin ledger error:", e);
+                    document.getElementById('profileCoinHistory').innerHTML = '<div style="text-align: center; color: #6b7280; font-size: 0.85rem;">History unavailable.</div>';
+                }
+            }
+
             if (isSelf) {
-                // Own profile — full stats + earnings + referral
-                await Promise.all([
-                    loadStats(viewedUid),
-                    loadMatches(viewedUid)
-                ]);
+                await Promise.all([ loadStats(viewedUid), loadMatches(viewedUid) ]);
             } else {
-                // Someone else's profile — public stats only, no earnings, no referral
                 earnBox.classList.add('hidden');
                 refCardBox.classList.add('hidden');
-                await Promise.all([
-                    loadPublicStats(viewedUid),
-                    loadMatches(viewedUid)
-                ]);
+                await Promise.all([ loadPublicStats(viewedUid), loadMatches(viewedUid) ]);
             }
         }
 
@@ -810,453 +492,101 @@
             const actionsEl = document.getElementById('profile-actions');
             if (!actionsEl) return;
             const parts = [];
-
             const shareUrl = window.location.href;
-            parts.push(`
-                <button class="share-btn" onclick="shareProfile('${escapeHtml(shareUrl).replace(/'/g,"\\'")}')">
-                    <i class="fa-solid fa-share-nodes"></i> Share Profile
-                </button>
-            `);
-
+            parts.push(`<button class="share-btn" onclick="shareProfile('${escapeHtml(shareUrl).replace(/'/g,"\\'")}')"><i class="fa-solid fa-share-nodes"></i> Share Profile</button>`);
             try {
-                const rSnap = await getDocs(query(
-                    collection(db, 'tournament_registrations'),
-                    where('userId', '==', viewedUid),
-                    where('status', '==', 'confirmed')
-                ));
-                const withStream = rSnap.docs
-                    .map(d => d.data())
-                    .filter(r => r.streamUrl)
-                    .sort((a,b) => (b.registeredAt?.seconds || 0) - (a.registeredAt?.seconds || 0))[0];
-                if (withStream && withStream.streamUrl) {
-                    parts.push(`
-                        <a class="share-btn live" href="${escapeHtml(withStream.streamUrl)}" target="_blank" rel="noopener">
-                            <i class="fa-solid fa-tower-broadcast"></i> 🔴 Watch Live
-                        </a>
-                    `);
-                }
+                const rSnap = await getDocs(query(collection(db, 'tournament_registrations'), where('userId', '==', viewedUid), where('status', '==', 'confirmed')));
+                const withStream = rSnap.docs.map(d => d.data()).filter(r => r.streamUrl).sort((a,b) => (b.registeredAt?.seconds || 0) - (a.registeredAt?.seconds || 0))[0];
+                if (withStream && withStream.streamUrl) { parts.push(`<a class="share-btn live" href="${escapeHtml(withStream.streamUrl)}" target="_blank" rel="noopener"><i class="fa-solid fa-tower-broadcast"></i> 🔴 Watch Live</a>`); }
             } catch (e) { console.warn('stream lookup failed:', e); }
-
-            if (isSelf) {
-                parts.push(`
-                    <a class="share-btn" href="member.html">
-                        <i class="fa-solid fa-gauge"></i> Go to Dashboard
-                    </a>
-                `);
-            }
-
+            if (isSelf) { parts.push(`<a class="share-btn" href="member.html"><i class="fa-solid fa-gauge"></i> Go to Dashboard</a>`); }
             actionsEl.innerHTML = parts.join('');
         }
 
         window.shareProfile = function(url) {
-            if (navigator.share) {
-                navigator.share({ title: 'NEPPLAY Player Profile', url }).catch(() => {});
-            } else {
-                navigator.clipboard.writeText(url).then(() => {
-                    const btn = event.target.closest('button');
-                    const orig = btn.innerHTML;
-                    btn.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
-                    setTimeout(() => btn.innerHTML = orig, 1500);
-                }).catch(() => {
-                    prompt('Copy this link:', url);
-                });
-            }
+            if (navigator.share) { navigator.share({ title: 'NEPPLAY Player Profile', url }).catch(() => {}); }
+            else { navigator.clipboard.writeText(url).then(() => { const btn = event.target.closest('button'); const orig = btn.innerHTML; btn.innerHTML = '<i class="fa-solid fa-check"></i> Copied!'; setTimeout(() => btn.innerHTML = orig, 1500); }).catch(() => { prompt('Copy this link:', url); }); }
         };
 
-        // ================================================
-        // EARNINGS FETCH
-        // ================================================
         async function fetchAllEarnings(uid, profile) {
             const unameLower = (profile?.username || '').toLowerCase();
             const fullNameLower = (profile?.fullName || '').toLowerCase();
-
-            let payoutsByUid = [];
-            let payoutsByUsername = [];
-            try {
-                const snap = await getDocs(query(collection(db, 'tournament_payouts'), where('userId', '==', uid)));
-                payoutsByUid = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-            } catch (e) { console.warn('payouts by uid failed:', e.message); }
-
-            try {
-                const allPayoutsSnap = await getDocs(collection(db, 'tournament_payouts'));
-                payoutsByUsername = allPayoutsSnap.docs
-                    .map(d => ({ id: d.id, ...d.data() }))
-                    .filter(p => {
-                        if (p.userId) return false;
-                        const wname = (p.winnerName || '').toLowerCase();
-                        return wname && (wname === unameLower || wname === fullNameLower);
-                    });
-            } catch (e) { console.warn('payouts by username failed:', e.message); }
-
-            const payoutMap = new Map();
-            payoutsByUid.forEach(p => payoutMap.set(p.id, p));
-            payoutsByUsername.forEach(p => payoutMap.set(p.id, p));
-            const payouts = Array.from(payoutMap.values());
-
+            let payoutsByUid = []; let payoutsByUsername = [];
+            try { const snap = await getDocs(query(collection(db, 'tournament_payouts'), where('userId', '==', uid))); payoutsByUid = snap.docs.map(d => ({ id: d.id, ...d.data() })); } catch (e) {}
+            try { const allPayoutsSnap = await getDocs(collection(db, 'tournament_payouts')); payoutsByUsername = allPayoutsSnap.docs.map(d => ({ id: d.id, ...d.data() })).filter(p => { if (p.userId) return false; const wname = (p.winnerName || '').toLowerCase(); return wname && (wname === unameLower || wname === fullNameLower); }); } catch (e) {}
+            const payoutMap = new Map(); payoutsByUid.forEach(p => payoutMap.set(p.id, p)); payoutsByUsername.forEach(p => payoutMap.set(p.id, p));
             let referrals = [];
-            try {
-                const snap = await getDocs(query(collection(db, 'referral_bonuses'), where('referrerUid', '==', uid)));
-                referrals = snap.docs.map(d => ({ id: d.id, ...d.data(), _kind: 'referral' }));
-            } catch (e) { console.warn('referrals read failed:', e.message); }
-
-            return { payouts, referrals };
+            try { const snap = await getDocs(query(collection(db, 'referral_bonuses'), where('referrerUid', '==', uid))); referrals = snap.docs.map(d => ({ id: d.id, ...d.data(), _kind: 'referral' })); } catch (e) {}
+            return { payouts: Array.from(payoutMap.values()), referrals };
         }
 
-        // ================================================
-        // PUBLIC STATS — no earnings
-        // ================================================
         async function loadPublicStats(uid) {
-            let regs = [];
-            try {
-                const rSnap = await getDocs(query(
-                    collection(db, 'tournament_registrations'),
-                    where('userId', '==', uid)
-                ));
-                regs = rSnap.docs.map(d => ({ id: d.id, ...d.data() }));
-            } catch (e) { console.warn('regs read failed:', e.message); }
-
-            let payouts = [];
-            try {
-                const pSnap = await getDocs(query(
-                    collection(db, 'tournament_payouts'),
-                    where('userId', '==', uid)
-                ));
-                payouts = pSnap.docs.map(d => ({ id: d.id, ...d.data() }));
-            } catch (e) { console.warn('payouts read failed:', e.message); }
-
+            let regs = []; let payouts = [];
+            try { const rSnap = await getDocs(query(collection(db, 'tournament_registrations'), where('userId', '==', uid))); regs = rSnap.docs.map(d => ({ id: d.id, ...d.data() })); } catch (e) {}
+            try { const pSnap = await getDocs(query(collection(db, 'tournament_payouts'), where('userId', '==', uid))); payouts = pSnap.docs.map(d => ({ id: d.id, ...d.data() })); } catch (e) {}
             const totalTournaments = regs.length;
-            const wins = payouts.filter(p => {
-                const rk = String(p.rank || '');
-                return rk === '1' || rk.startsWith('1 ');
-            }).length;
+            const wins = payouts.filter(p => { const rk = String(p.rank || ''); return rk === '1' || rk.startsWith('1 '); }).length;
             const winRate = totalTournaments > 0 ? Math.round((wins / totalTournaments) * 100) : null;
-
-            const card = document.getElementById('stat-earnings-card');
-            if (card) {
-                card.querySelector('p:first-child').textContent = 'Earnings';
-                const valEl = document.getElementById('stat-earnings');
-                valEl.textContent = '🔒';
-                valEl.className = 'text-xl sm:text-2xl font-bold text-gray-500';
-                const subEl = document.getElementById('stat-earnings-sub');
-                subEl.textContent = 'Private';
-                subEl.className = 'text-xs text-gray-600 mt-1';
-            }
-
-            document.getElementById('stat-tournaments').textContent = totalTournaments;
-            document.getElementById('stat-tournaments-sub').textContent =
-                totalTournaments > 0 ? `${regs.filter(r => r.status === 'confirmed').length} confirmed` : 'Not started';
-
-            document.getElementById('stat-wins').textContent = wins;
-            document.getElementById('stat-wins-sub').textContent =
-                wins > 0 ? `🥇 ${wins} first-place finish${wins !== 1 ? 'es' : ''}` : '—';
-
-            document.getElementById('stat-winrate').textContent = winRate === null ? '—%' : winRate + '%';
-            document.getElementById('stat-winrate-sub').textContent =
-                winRate === null ? '—' : (winRate >= 50 ? '🔥 Strong player' : 'Keep pushing!');
-
-            unlockIf('ach-shield', totalTournaments >= 1);
-            unlockIf('ach-bolt',   totalTournaments >= 5);
-            unlockIf('ach-fire',   wins >= 3);
-            unlockIf('ach-king',   wins >= 10);
-
-            statsBox.classList.remove('hidden');
-            achBox.classList.remove('hidden');
-            statsBox.classList.add('grid');
-            achBox.classList.add('block');
+            const card = document.getElementById('stat-earnings-card'); if (card) { card.querySelector('p:first-child').textContent = 'Earnings'; const valEl = document.getElementById('stat-earnings'); valEl.textContent = '🔒'; valEl.className = 'text-xl sm:text-2xl font-bold text-gray-500'; const subEl = document.getElementById('stat-earnings-sub'); subEl.textContent = 'Private'; subEl.className = 'text-xs text-gray-600 mt-1'; }
+            document.getElementById('stat-tournaments').textContent = totalTournaments; document.getElementById('stat-tournaments-sub').textContent = totalTournaments > 0 ? `${regs.filter(r => r.status === 'confirmed').length} confirmed` : 'Not started';
+            document.getElementById('stat-wins').textContent = wins; document.getElementById('stat-wins-sub').textContent = wins > 0 ? `🥇 ${wins} first-place finish${wins !== 1 ? 'es' : ''}` : '—';
+            document.getElementById('stat-winrate').textContent = winRate === null ? '—%' : winRate + '%'; document.getElementById('stat-winrate-sub').textContent = winRate === null ? '—' : (winRate >= 50 ? '🔥 Strong player' : 'Keep pushing!');
+            unlockIf('ach-shield', totalTournaments >= 1); unlockIf('ach-bolt', totalTournaments >= 5); unlockIf('ach-fire', wins >= 3); unlockIf('ach-king', wins >= 10);
+            statsBox.classList.remove('hidden'); achBox.classList.remove('hidden'); statsBox.classList.add('grid'); achBox.classList.add('block');
         }
 
-        // ================================================
-        // PRIVATE STATS — own profile only
-        // ================================================
         async function loadStats(uid) {
             const { payouts, referrals } = await fetchAllEarnings(uid, viewedProfile);
-
             let regs = [];
-            try {
-                const rSnap = await getDocs(query(collection(db, 'tournament_registrations'), where('userId', '==', uid)));
-                regs = rSnap.docs.map(d => ({ id: d.id, ...d.data() }));
-            } catch (e) { console.warn('registrations read failed:', e.message); }
-
-            const paidPayouts = payouts.filter(p => p.status === 'paid');
-            const pendingPayouts = payouts.filter(p => p.status !== 'paid');
-            const paidReferrals = referrals.filter(r => r.status === 'paid');
-            const pendingReferrals = referrals.filter(r => r.status !== 'paid');
-
-            const paidPrize = paidPayouts.reduce((s, p) => s + Number(p.prize || p.amount || 0), 0);
-            const paidRef = paidReferrals.reduce((s, r) => s + Number(r.amount || 0), 0);
-            const pendingPrize = pendingPayouts.reduce((s, p) => s + Number(p.prize || p.amount || 0), 0);
-            const pendingRef = pendingReferrals.reduce((s, r) => s + Number(r.amount || 0), 0);
-
-            const totalWon = paidPrize + paidRef;
-            const totalPending = pendingPrize + pendingRef;
-            const grandTotal = totalWon + totalPending;
-
-            const totalTournaments = regs.length;
-            const wins = payouts.filter(p => {
-                const rk = String(p.rank || '');
-                return rk === '1' || rk.startsWith('1 ') || (rk.includes('Top Killer') && rk.startsWith('1'));
-            }).length;
-            const winRate = totalTournaments > 0 ? Math.round((wins / totalTournaments) * 100) : null;
-
-            document.getElementById('stat-earnings').textContent = 'Rs. ' + grandTotal.toLocaleString();
-            let subText = 'No winnings yet';
-            if (grandTotal > 0) {
-                const parts = [];
-                if (paidPrize > 0) parts.push(`${paidPayouts.length} prize(s) paid`);
-                if (paidRef > 0) parts.push(`${paidReferrals.length} referral(s)`);
-                if (totalPending > 0) parts.push(`${fmtRs(totalPending)} pending`);
-                subText = parts.join(' · ');
-            }
-            document.getElementById('stat-earnings-sub').textContent = subText;
-
-            document.getElementById('stat-tournaments').textContent = totalTournaments;
-            document.getElementById('stat-tournaments-sub').textContent =
-                totalTournaments > 0 ? `${regs.filter(r => r.status === 'confirmed').length} confirmed` : 'Not started';
-
-            document.getElementById('stat-wins').textContent = wins;
-            document.getElementById('stat-wins-sub').textContent =
-                wins > 0 ? `🥇 ${wins} first-place finish${wins !== 1 ? 'es' : ''}` : '—';
-
-            document.getElementById('stat-winrate').textContent = winRate === null ? '—%' : winRate + '%';
-            document.getElementById('stat-winrate-sub').textContent =
-                winRate === null ? '—' : (winRate >= 50 ? '🔥 Strong player' : 'Keep pushing!');
-
-            unlockIf('ach-shield', totalTournaments >= 1);
-            unlockIf('ach-bolt',   totalTournaments >= 5);
-            unlockIf('ach-fire',   wins >= 3);
-            unlockIf('ach-king',   wins >= 10);
-
-            statsBox.classList.remove('hidden');
-            achBox.classList.remove('hidden');
-            statsBox.classList.add('grid');
-            achBox.classList.add('block');
-
-            renderEarningsPanel({
-                total: grandTotal,
-                pending: totalPending,
-                paid: totalWon,
-                payouts,
-                referrals
-            });
-
-            // ⭐ Referral card (own profile only)
+            try { const rSnap = await getDocs(query(collection(db, 'tournament_registrations'), where('userId', '==', uid))); regs = rSnap.docs.map(d => ({ id: d.id, ...d.data() })); } catch (e) {}
+            const paidPayouts = payouts.filter(p => p.status === 'paid'); const pendingPayouts = payouts.filter(p => p.status !== 'paid'); const paidReferrals = referrals.filter(r => r.status === 'paid'); const pendingReferrals = referrals.filter(r => r.status !== 'paid');
+            const paidPrize = paidPayouts.reduce((s, p) => s + Number(p.prize || p.amount || 0), 0); const paidRef = paidReferrals.reduce((s, r) => s + Number(r.amount || 0), 0); const pendingPrize = pendingPayouts.reduce((s, p) => s + Number(p.prize || p.amount || 0), 0); const pendingRef = pendingReferrals.reduce((s, r) => s + Number(r.amount || 0), 0);
+            const totalWon = paidPrize + paidRef; const totalPending = pendingPrize + pendingRef; const grandTotal = totalWon + totalPending;
+            const totalTournaments = regs.length; const wins = payouts.filter(p => { const rk = String(p.rank || ''); return rk === '1' || rk.startsWith('1 ') || (rk.includes('Top Killer') && rk.startsWith('1')); }).length; const winRate = totalTournaments > 0 ? Math.round((wins / totalTournaments) * 100) : null;
+            document.getElementById('stat-earnings').textContent = 'Rs. ' + grandTotal.toLocaleString(); let subText = 'No winnings yet'; if (grandTotal > 0) { const parts = []; if (paidPrize > 0) parts.push(`${paidPayouts.length} prize(s) paid`); if (paidRef > 0) parts.push(`${paidReferrals.length} referral(s)`); if (totalPending > 0) parts.push(`${fmtRs(totalPending)} pending`); subText = parts.join(' · '); } document.getElementById('stat-earnings-sub').textContent = subText;
+            document.getElementById('stat-tournaments').textContent = totalTournaments; document.getElementById('stat-tournaments-sub').textContent = totalTournaments > 0 ? `${regs.filter(r => r.status === 'confirmed').length} confirmed` : 'Not started';
+            document.getElementById('stat-wins').textContent = wins; document.getElementById('stat-wins-sub').textContent = wins > 0 ? `🥇 ${wins} first-place finish${wins !== 1 ? 'es' : ''}` : '—';
+            document.getElementById('stat-winrate').textContent = winRate === null ? '—%' : winRate + '%'; document.getElementById('stat-winrate-sub').textContent = winRate === null ? '—' : (winRate >= 50 ? '🔥 Strong player' : 'Keep pushing!');
+            unlockIf('ach-shield', totalTournaments >= 1); unlockIf('ach-bolt', totalTournaments >= 5); unlockIf('ach-fire', wins >= 3); unlockIf('ach-king', wins >= 10);
+            statsBox.classList.remove('hidden'); achBox.classList.remove('hidden'); statsBox.classList.add('grid'); achBox.classList.add('block');
+            renderEarningsPanel({ total: grandTotal, pending: totalPending, paid: totalWon, payouts, referrals });
             if (viewedProfile.username) {
                 const refUrl = window.location.origin + '/register.html?u=' + encodeURIComponent(viewedProfile.username);
-                const inp = document.getElementById('p-refLink');
-                if (inp) inp.value = refUrl;
-                const wa = document.getElementById('p-refWa');
-                if (wa) wa.href = 'https://wa.me/?text=' + encodeURIComponent(
-                    '🎮 Join NEPPLAY and win real cash!\n\n' +
-                    'Sign up here: ' + refUrl + '\n\n' +
-                    'Paid tournaments every week · Rs 150 entry · Rs 500–1000 prizes'
-                );
+                const inp = document.getElementById('p-refLink'); if (inp) inp.value = refUrl;
+                const wa = document.getElementById('p-refWa'); if (wa) wa.href = 'https://wa.me/?text=' + encodeURIComponent('🎮 Join NEPPLAY and win real cash!\n\nSign up here: ' + refUrl + '\n\nPaid tournaments every week · Rs 150 entry · Rs 500–1000 prizes');
                 document.getElementById('profile-refCard').hidden = false;
-
-                try {
-                    const s = await getDocs(query(collection(db, 'referral_bonuses'), where('referrerUid', '==', viewedUid)));
-                    const bonuses = s.docs.map(d => d.data());
-                    const total = bonuses.reduce((sum, b) => sum + Number(b.amount || 0), 0);
-                    document.getElementById('p-refCount').textContent = bonuses.length;
-                    document.getElementById('p-refEarned').textContent = 'Rs. ' + total.toLocaleString();
-                } catch (e) { console.warn('ref stats error:', e); }
+                try { const s = await getDocs(query(collection(db, 'referral_bonuses'), where('referrerUid', '==', viewedUid))); const bonuses = s.docs.map(d => d.data()); const total = bonuses.reduce((sum, b) => sum + Number(b.amount || 0), 0); document.getElementById('p-refCount').textContent = bonuses.length; document.getElementById('p-refEarned').textContent = 'Rs. ' + total.toLocaleString(); } catch (e) {}
             }
         }
 
         function renderEarningsPanel({ total, pending, paid, payouts, referrals }) {
-            document.getElementById('earn-total').textContent = 'Rs. ' + total.toLocaleString();
-            document.getElementById('earn-pending').textContent = 'Rs. ' + pending.toLocaleString();
-            document.getElementById('earn-paid').textContent = 'Rs. ' + paid.toLocaleString();
-
+            document.getElementById('earn-total').textContent = 'Rs. ' + total.toLocaleString(); document.getElementById('earn-pending').textContent = 'Rs. ' + pending.toLocaleString(); document.getElementById('earn-paid').textContent = 'Rs. ' + paid.toLocaleString();
             const timeline = [];
-
-            payouts.forEach(p => {
-                const rank = String(p.rank || '');
-                let icon = '🏆';
-                let label = 'Prize Win';
-                if (rank.includes('Top Killer')) { icon = '🎯'; label = 'Top Killer'; }
-                else if (rank === '1') { icon = '🥇'; label = '1st Place'; }
-                else if (rank === '2') { icon = '🥈'; label = '2nd Place'; }
-                else if (rank === '3') { icon = '🥉'; label = '3rd Place'; }
-
-                timeline.push({
-                    kind: 'payout',
-                    icon, label,
-                    title: p.tournamentTitle || 'Tournament',
-                    amount: Number(p.prize || p.amount || 0),
-                    status: p.status || 'pending',
-                    date: p.paidAt || p.createdAt,
-                    method: p.method || 'esewa'
-                });
-            });
-
-            referrals.forEach(r => {
-                timeline.push({
-                    kind: 'referral',
-                    icon: '🤝',
-                    label: 'Referral Bonus',
-                    title: `From ${r.referredName || 'a referred friend'}`,
-                    amount: Number(r.amount || 0),
-                    status: r.status || 'pending',
-                    date: r.paidAt || r.createdAt,
-                    method: r.paymentMethod || 'esewa'
-                });
-            });
-
-            timeline.sort((a, b) => {
-                const ta = a.date?.seconds || (a.date?.toMillis?.() ? a.date.toMillis() / 1000 : 0);
-                const tb = b.date?.seconds || (b.date?.toMillis?.() ? b.date.toMillis() / 1000 : 0);
-                return tb - ta;
-            });
-
-            const listEl = document.getElementById('earn-list');
-            const emptyEl = document.getElementById('earn-empty');
-
-            if (!timeline.length) {
-                listEl.innerHTML = '';
-                emptyEl.classList.remove('hidden');
-                return;
-            }
-            emptyEl.classList.add('hidden');
-
-            listEl.innerHTML = timeline.slice(0, 15).map(item => {
-                const isPaid = item.status === 'paid';
-                const statusColor = isPaid ? '#4ade80' : '#fbbf24';
-                const statusLabel = isPaid ? '✅ PAID' : '⏳ PENDING';
-                const iconBg = item.kind === 'referral'
-                    ? 'rgba(168, 85, 247, 0.2)'
-                    : 'rgba(59, 130, 246, 0.2)';
-                const iconColor = item.kind === 'referral' ? '#c084fc' : '#60a5fa';
-
-                return `
-                    <div class="earn-row">
-                        <div class="er-icon" style="background:${iconBg};color:${iconColor};">${item.icon}</div>
-                        <div class="er-body">
-                            <div class="er-title">${escapeHtml(item.title)}</div>
-                            <div class="er-sub">${escapeHtml(item.label)} · ${fmtDate(item.date)}</div>
-                        </div>
-                        <div class="er-right">
-                            <div class="er-amt" style="color:${isPaid ? '#4ade80' : '#fbbf24'};">Rs. ${item.amount.toLocaleString()}</div>
-                            <div class="er-status" style="color:${statusColor};">${statusLabel}</div>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
+            payouts.forEach(p => { const rank = String(p.rank || ''); let icon = '🏆'; let label = 'Prize Win'; if (rank.includes('Top Killer')) { icon = '🎯'; label = 'Top Killer'; } else if (rank === '1') { icon = '🥇'; label = '1st Place'; } else if (rank === '2') { icon = '🥈'; label = '2nd Place'; } else if (rank === '3') { icon = '🥉'; label = '3rd Place'; }
+                timeline.push({ kind: 'payout', icon, label, title: p.tournamentTitle || 'Tournament', amount: Number(p.prize || p.amount || 0), status: p.status || 'pending', date: p.paidAt || p.createdAt, method: p.method || 'esewa' }); });
+            referrals.forEach(r => { timeline.push({ kind: 'referral', icon: '🤝', label: 'Referral Bonus', title: `From ${r.referredName || 'a referred friend'}`, amount: Number(r.amount || 0), status: r.status || 'pending', date: r.paidAt || r.createdAt, method: r.paymentMethod || 'esewa' }); });
+            timeline.sort((a, b) => { const ta = a.date?.seconds || (a.date?.toMillis?.() ? a.date.toMillis() / 1000 : 0); const tb = b.date?.seconds || (b.date?.toMillis?.() ? b.date.toMillis() / 1000 : 0); return tb - ta; });
+            const listEl = document.getElementById('earn-list'); const emptyEl = document.getElementById('earn-empty');
+            if (!timeline.length) { listEl.innerHTML = ''; emptyEl.classList.remove('hidden'); return; } emptyEl.classList.add('hidden');
+            listEl.innerHTML = timeline.slice(0, 15).map(item => { const isPaid = item.status === 'paid'; const statusColor = isPaid ? '#4ade80' : '#fbbf24'; const statusLabel = isPaid ? '✅ PAID' : '⏳ PENDING'; const iconBg = item.kind === 'referral' ? 'rgba(168, 85, 247, 0.2)' : 'rgba(59, 130, 246, 0.2)'; const iconColor = item.kind === 'referral' ? '#c084fc' : '#60a5fa';
+                return `<div class="earn-row"><div class="er-icon" style="background:${iconBg};color:${iconColor};">${item.icon}</div><div class="er-body"><div class="er-title">${escapeHtml(item.title)}</div><div class="er-sub">${escapeHtml(item.label)} · ${fmtDate(item.date)}</div></div><div class="er-right"><div class="er-amt" style="color:${isPaid ? '#4ade80' : '#fbbf24'};">Rs. ${item.amount.toLocaleString()}</div><div class="er-status" style="color:${statusColor};">${statusLabel}</div></div></div>`; }).join('');
             earnBox.classList.remove('hidden');
         }
 
-        function unlockIf(id, condition) {
-            const el = document.getElementById(id);
-            if (!el) return;
-            if (condition) {
-                el.classList.remove('badge-locked');
-                el.classList.add('badge-unlocked');
-            }
-        }
+        function unlockIf(id, condition) { const el = document.getElementById(id); if (!el) return; if (condition) { el.classList.remove('badge-locked'); el.classList.add('badge-unlocked'); } }
 
-        // ================================================
-        // RECENT MATCHES
-        // ================================================
         async function loadMatches(uid) {
-            let regs = [];
-            try {
-                const rSnap = await getDocs(query(collection(db, 'tournament_registrations'), where('userId', '==', uid)));
-                regs = rSnap.docs.map(d => ({ id: d.id, ...d.data() }));
-            } catch (e) { console.warn('regs read failed:', e.message); }
-
-            let payouts = [];
-            try {
-                const pSnap = await getDocs(query(collection(db, 'tournament_payouts'), where('userId', '==', uid)));
-                payouts = pSnap.docs.map(d => ({ id: d.id, ...d.data() }));
-            } catch (e) { console.warn('payouts read failed:', e.message); }
-
-            // For own profile also try username fallback
-            if (isSelf && viewedProfile) {
-                const unameLower = (viewedProfile.username || '').toLowerCase();
-                const fullNameLower = (viewedProfile.fullName || '').toLowerCase();
-                try {
-                    const allSnap = await getDocs(collection(db, 'tournament_payouts'));
-                    const fallbacks = allSnap.docs
-                        .map(d => ({ id: d.id, ...d.data() }))
-                        .filter(p => {
-                            if (p.userId) return false;
-                            const wname = (p.winnerName || '').toLowerCase();
-                            return wname && (wname === unameLower || wname === fullNameLower);
-                        });
-                    const seen = new Set(payouts.map(p => p.id));
-                    fallbacks.forEach(p => { if (!seen.has(p.id)) payouts.push(p); });
-                } catch (e) { /* ignore */ }
-            }
-
-            regs.sort((a, b) => {
-                const ta = a.registeredAt?.seconds || 0;
-                const tb = b.registeredAt?.seconds || 0;
-                return tb - ta;
-            });
-            const recent = regs.slice(0, 10);
-
-            const listEl = document.getElementById('matches-list');
-            const emptyEl = document.getElementById('matches-empty');
-            const countEl = document.getElementById('matches-count');
-
-            matchesBox.classList.remove('hidden');
-
-            if (!recent.length) {
-                listEl.innerHTML = '';
-                emptyEl.classList.remove('hidden');
-                countEl.textContent = '';
-                return;
-            }
-            emptyEl.classList.add('hidden');
-
-            const payoutByT = {};
-            payouts.forEach(p => {
-                if (p.tournamentId) payoutByT[p.tournamentId] = p;
-            });
-
-            const statusMap = {
-                confirmed: { bg: 'rgba(34,197,94,.15)', color: '#4ade80', icon: 'fa-circle-check', label: 'Confirmed' },
-                pending:   { bg: 'rgba(234,179,8,.15)', color: '#facc15', icon: 'fa-clock', label: 'Pending' },
-                rejected:  { bg: 'rgba(239,68,68,.15)', color: '#f87171', icon: 'fa-circle-xmark', label: 'Rejected' }
-            };
-
-            listEl.innerHTML = recent.map(r => {
-                const s = statusMap[r.status] || statusMap.confirmed;
-                const payout = payoutByT[r.tournamentId];
-                const prize = payout ? Number(payout.prize || payout.amount || 0) : 0;
-                const rank = payout ? String(payout.rank || '') : '';
-                const medal = rank === '1' ? '🥇' : rank === '2' ? '🥈' : rank === '3' ? '🥉' : '';
-                const isPaid = r.entryType === 'paid';
-                const isStreaming = r.streamUrl && r.status === 'confirmed';
-
-                const showPrize = isSelf && prize > 0;
-
-                return `
-                    <div class="match-row">
-                        <div class="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0" style="background:${s.bg};color:${s.color};">
-                            <i class="fa-solid ${s.icon}"></i>
-                        </div>
-                        <div class="flex-grow min-w-0">
-                            <p class="font-bold text-white text-sm truncate">
-                                ${escapeHtml(r.tournamentTitle || 'Tournament')}
-                                ${isStreaming ? '<span class="ml-2 text-[10px] font-bold px-2 py-0.5 rounded-full" style="background:#dc2626;color:#fff;">🔴 LIVE</span>' : ''}
-                            </p>
-                            <p class="text-xs text-gray-400 mt-0.5">
-                                ${isPaid ? '💵 Paid · Rs. ' + (r.amount || 0) : '🆓 Free entry'}
-                                · ${fmtDate(r.registeredAt)}
-                            </p>
-                        </div>
-                        <div class="text-right flex-shrink-0">
-                            ${showPrize
-                                ? `<p class="font-bold text-green-400 text-sm">${medal} Rs. ${prize.toLocaleString()}</p>
-                                   <p class="text-[10px] text-gray-500">${payout.status === 'paid' ? 'Paid' : 'Pending'}</p>`
-                                : `<span class="status-pill-mini" style="background:${s.bg};color:${s.color};">${s.label}</span>`
-                            }
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
+            let regs = []; let payouts = [];
+            try { const rSnap = await getDocs(query(collection(db, 'tournament_registrations'), where('userId', '==', uid))); regs = rSnap.docs.map(d => ({ id: d.id, ...d.data() })); } catch (e) {}
+            try { const pSnap = await getDocs(query(collection(db, 'tournament_payouts'), where('userId', '==', uid))); payouts = pSnap.docs.map(d => ({ id: d.id, ...d.data() })); } catch (e) {}
+            if (isSelf && viewedProfile) { const unameLower = (viewedProfile.username || '').toLowerCase(); const fullNameLower = (viewedProfile.fullName || '').toLowerCase(); try { const allSnap = await getDocs(collection(db, 'tournament_payouts')); const fallbacks = allSnap.docs.map(d => ({ id: d.id, ...d.data() })).filter(p => { if (p.userId) return false; const wname = (p.winnerName || '').toLowerCase(); return wname && (wname === unameLower || wname === fullNameLower); }); const seen = new Set(payouts.map(p => p.id)); fallbacks.forEach(p => { if (!seen.has(p.id)) payouts.push(p); }); } catch (e) {} }
+            regs.sort((a, b) => { const ta = a.registeredAt?.seconds || 0; const tb = b.registeredAt?.seconds || 0; return tb - ta; }); const recent = regs.slice(0, 10);
+            const listEl = document.getElementById('matches-list'); const emptyEl = document.getElementById('matches-empty'); const countEl = document.getElementById('matches-count'); matchesBox.classList.remove('hidden');
+            if (!recent.length) { listEl.innerHTML = ''; emptyEl.classList.remove('hidden'); countEl.textContent = ''; return; } emptyEl.classList.add('hidden');
+            const payoutByT = {}; payouts.forEach(p => { if (p.tournamentId) payoutByT[p.tournamentId] = p; });
+            const statusMap = { confirmed: { bg: 'rgba(34,197,94,.15)', color: '#4ade80', icon: 'fa-circle-check', label: 'Confirmed' }, pending: { bg: 'rgba(234,179,8,.15)', color: '#facc15', icon: 'fa-clock', label: 'Pending' }, rejected: { bg: 'rgba(239,68,68,.15)', color: '#f87171', icon: 'fa-circle-xmark', label: 'Rejected' } };
+            listEl.innerHTML = recent.map(r => { const s = statusMap[r.status] || statusMap.confirmed; const payout = payoutByT[r.tournamentId]; const prize = payout ? Number(payout.prize || payout.amount || 0) : 0; const rank = payout ? String(payout.rank || '') : ''; const medal = rank === '1' ? '🥇' : rank === '2' ? '🥈' : rank === '3' ? '🥉' : ''; const isPaid = r.entryType === 'paid'; const isStreaming = r.streamUrl && r.status === 'confirmed'; const showPrize = isSelf && prize > 0;
+                return `<div class="match-row"><div class="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0" style="background:${s.bg};color:${s.color};"><i class="fa-solid ${s.icon}"></i></div><div class="flex-grow min-w-0"><p class="font-bold text-white text-sm truncate">${escapeHtml(r.tournamentTitle || 'Tournament')}${isStreaming ? '<span class="ml-2 text-[10px] font-bold px-2 py-0.5 rounded-full" style="background:#dc2626;color:#fff;">🔴 LIVE</span>' : ''}</p><p class="text-xs text-gray-400 mt-0.5">${isPaid ? '💵 Paid · Rs. ' + (r.amount || 0) : '🆓 Free entry'}· ${fmtDate(r.registeredAt)}</p></div><div class="text-right flex-shrink-0">${showPrize ? `<p class="font-bold text-green-400 text-sm">${medal} Rs. ${prize.toLocaleString()}</p><p class="text-[10px] text-gray-500">${payout.status === 'paid' ? 'Paid' : 'Pending'}</p>` : `<span class="status-pill-mini" style="background:${s.bg};color:${s.color};">${s.label}</span>`}</div></div>`; }).join('');
             countEl.textContent = `${regs.length} total`;
         }
     </script>
