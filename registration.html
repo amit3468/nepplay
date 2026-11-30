@@ -193,6 +193,8 @@ let currentUser = null;
 let currentUsername = "Player";
 let tournament = null;
 let playingMode = "squad";
+
+// ⭐ FIXED DUPLICATE VARIABLES HERE
 let userWalletBal = 0;
 let userCoins = 0;
 let isPayingWithWallet = false;
@@ -209,7 +211,7 @@ function showMessage(text, type) {
 
 function applyMode(mode) {
     playingMode = mode;
-        if (mode === "solo" || mode === "1v1") {
+    if (mode === "solo" || mode === "1v1") {
         $("soloFields").style.display = "block";
         $("teamFields").style.display = "none";
         $("duoPlayers").style.display = "none";
@@ -241,7 +243,7 @@ async function loadPaymentMethods() {
         }
     } catch (e) { console.warn("No custom payment settings found, using defaults"); }
 
-        if (!methods.length) {
+    if (!methods.length) {
         methods = [
             { id:"esewa",  name:"eSewa",   number:"9748835184", qrImage:"/images/esewa-qr.png",  instructions:"Open eSewa → Send Money → enter number → confirm with MPIN." },
             { id:"khalti", name:"Khalti",  number:"9766258368", qrImage:"/images/khalti-qr.png", instructions:"Open Khalti → Send Money → enter number → confirm with MPIN." },
@@ -291,7 +293,7 @@ window.triggerWalletPayment = function() {
     isPayingWithWallet = true;
     $("registrationForm").dispatchEvent(new Event("submit", { cancelable: true }));
 };
-  window.triggerCoinPayment = function() {
+window.triggerCoinPayment = function() {
     isPayingWithCoins = true;
     $("registrationForm").dispatchEvent(new Event("submit", { cancelable: true }));
 };
@@ -322,7 +324,7 @@ onAuthStateChanged(auth, async (user) => {
         const uDoc = await getDocFromServer(doc(db, "users", user.uid));
         if (uDoc.exists()) {
             userWalletBal = Number(uDoc.data().walletBalance || 0);
-          userCoins = Number(uDoc.data().coinBalance || 0);
+            userCoins = Number(uDoc.data().coinBalance || 0);
             if (uDoc.data().username) currentUsername = uDoc.data().username;
         }
 
@@ -333,7 +335,7 @@ onAuthStateChanged(auth, async (user) => {
         
         const mode = String(tournament.mode || "Squad").toLowerCase();
         $("modeBadge").textContent = "Mode: " + tournament.mode;
-                $("modeBadge").className = "mode-badge " + ((mode === 'solo' || mode === '1v1') ? 'solo' : (mode === 'duo' ? 'duo' : 'squad'));
+        $("modeBadge").className = "mode-badge " + ((mode === 'solo' || mode === '1v1') ? 'solo' : (mode === 'duo' ? 'duo' : 'squad'));
         applyMode(mode);
         
         $("soloEmail").value = user.email || "";
@@ -342,7 +344,7 @@ onAuthStateChanged(auth, async (user) => {
         $("captainName").value = currentUsername;
         $("player1").value = currentUsername;
 
-                const entryFee = Number(tournament.entryFee || 0);
+        const entryFee = Number(tournament.entryFee || 0);
         const requiredCoins = entryFee * 100; // 1 NPR = 100 Coins
 
         if (userWalletBal >= entryFee && entryFee > 0) {
@@ -369,9 +371,8 @@ onAuthStateChanged(auth, async (user) => {
     }
 });
 
-// THIS IS THE SUBMIT LISTENER THAT WAS MISSING
 $("registrationForm").addEventListener("submit", async (event) => {
-    event.preventDefault(); // ⭐ THIS PREVENTS THE PAGE FROM RELOADING
+    event.preventDefault();
     
     if (!currentUser || !tournament) return;
 
@@ -394,7 +395,7 @@ $("registrationForm").addEventListener("submit", async (event) => {
         registeredAt: serverTimestamp()
     };
 
-        // PAYMENT LOGIC
+    // PAYMENT LOGIC
     if (isPayingWithCoins) {
         const entryFee = Number(tournament.entryFee || 0);
         const reqCoins = entryFee * 100;
@@ -407,7 +408,7 @@ $("registrationForm").addEventListener("submit", async (event) => {
         body.paymentMethod = "Coins";
         body.status = "confirmed";
     } 
-    else if (isPayingWithWallet) { // 👈 Changed to 'else if'
+    else if (isPayingWithWallet) {
         if (userWalletBal < body.amount) {
             showMessage("❌ Insufficient wallet balance.", "error");
             btn.disabled = false; btn.textContent = "Submit Registration";
@@ -417,7 +418,7 @@ $("registrationForm").addEventListener("submit", async (event) => {
         body.paymentMethod = "Wallet";
         body.status = "confirmed";
     } 
-    else { // Manual Payment
+    else {
         const txId = $("transactionId").value.trim();
         if (txId.length < 3) {
             showMessage("❌ Please enter a valid transaction ID.", "error");
@@ -432,7 +433,7 @@ $("registrationForm").addEventListener("submit", async (event) => {
     }
 
     // TEAM/FORM LOGIC
-        if (playingMode === "solo" || playingMode === "1v1") {
+    if (playingMode === "solo" || playingMode === "1v1") {
         const ign = $("soloIgn").value.trim();
         const uid = $("soloUid").value.trim();
         if (!ign || !uid) {
@@ -470,11 +471,20 @@ $("registrationForm").addEventListener("submit", async (event) => {
                 walletBalance: increment(-body.amount)
             });
         }
-      if (isPayingWithCoins) {
+        if (isPayingWithCoins) {
             const entryFee = Number(tournament.entryFee || 0);
             const reqCoins = entryFee * 100;
             await updateDoc(doc(db, "users", currentUser.uid), {
                 coinBalance: increment(-reqCoins)
+            });
+            // ⭐ ADDED LEDGER LOGGING
+            await addDoc(collection(db, "coin_ledger"), {
+                userId: currentUser.uid,
+                username: currentUsername,
+                amount: -reqCoins,
+                type: "Match Entry",
+                description: `Paid entry for ${tournament.title}`,
+                createdAt: serverTimestamp()
             });
         }
 
