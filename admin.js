@@ -2222,6 +2222,44 @@ window.modalAddCoins = async function(uid) {
   }
 };
 
+// ============================================================
+// MODAL COIN ACTIONS (SAFE VERSION)
+// ============================================================
+window.modalAddCoins = async function(uid) {
+  const input = document.getElementById(`modalCoinAmount_${uid}`);
+  const amount = Number(input.value);
+
+  if (!amount || amount <= 0) {
+    window.showToast('❌ Enter a valid amount', true);
+    return;
+  }
+
+  const user = allUsers.find(x => x.id === uid);
+  const safeName = user ? (user.username || 'this user') : 'this user';
+
+  if (!confirm(`Add ${amount} coins to ${safeName}?`)) return;
+
+  try {
+    await updateDoc(doc(db, 'users', uid), { coinBalance: increment(amount) });
+    
+    // Optional: Log to ledger
+    try {
+      await addDoc(collection(db, 'coin_ledger'), {
+        userId: uid, username: safeName, amount: amount, 
+        type: 'Admin Add', description: 'Coins added by Admin',
+        createdAt: serverTimestamp()
+      });
+    } catch(e) { console.warn(e); }
+
+    window.showToast(`✅ Added ${amount} coins!`);
+    
+    await window.loadUsers();
+    window.openUserDetail(uid); 
+  } catch (err) {
+    window.showToast('❌ ' + err.message, true);
+  }
+};
+
 window.modalDeductCoins = async function(uid) {
   const input = document.getElementById(`modalCoinAmount_${uid}`);
   const amount = Number(input.value);
@@ -2232,25 +2270,32 @@ window.modalDeductCoins = async function(uid) {
   }
 
   const user = allUsers.find(x => x.id === uid);
-  const currentCoins = Number(user?.coinBalance || 0);
+  const safeName = user ? (user.username || 'this user') : 'this user';
+  
+  // Safety check for current coins
+  const currentCoins = user ? Number(user.coinBalance || 0) : 0;
 
   if (currentCoins < amount) {
     window.showToast(`❌ Cannot deduct. User only has ${currentCoins} coins.`, true);
     return;
   }
 
-  if (!confirm(`Deduct ${amount} coins from this user?`)) return;
+  if (!confirm(`Deduct ${amount} coins from ${safeName}?`)) return;
 
   try {
-    await updateDoc(doc(db, 'users', uid), { coinBalance: increment(-amount) }); // Negative increment
-    window.showToast(`✅ Deducted ${amount} coins!`);
-    await addDoc(collection(db, 'coin_ledger'), {
-  userId: user.uid, username: user.data.username || username, 
-  amount: amount, type: 'Admin Add', description: 'Coins added by Admin',
-  createdAt: serverTimestamp()
-});
+    await updateDoc(doc(db, 'users', uid), { coinBalance: increment(-amount) });
     
-    // Refresh user list in background, then re-open modal to show new balance
+    // Optional: Log to ledger
+    try {
+      await addDoc(collection(db, 'coin_ledger'), {
+        userId: uid, username: safeName, amount: -amount, 
+        type: 'Admin Deduct', description: 'Coins deducted by Admin',
+        createdAt: serverTimestamp()
+      });
+    } catch(e) { console.warn(e); }
+
+    window.showToast(`✅ Deducted ${amount} coins!`);
+    
     await window.loadUsers();
     window.openUserDetail(uid); 
   } catch (err) {
