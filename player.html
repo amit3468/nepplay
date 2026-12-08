@@ -10,40 +10,52 @@
         * { box-sizing: border-box; }
         html, body { margin: 0; padding: 0; width: 100%; overflow-x: hidden; }
         body { background-color: #0f172a; color: #e2e8f0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        
         .glass-panel { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); }
         .profile-banner { background: linear-gradient(135deg, #1e3a8a 0%, #6b21a8 50%, #be185d 100%); height: 160px; position: relative; }
         @media (min-width: 640px) { .profile-banner { height: 200px; } }
         .profile-banner::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 40%, #0f172a 100%); }
         .avatar-ring { box-shadow: 0 0 0 4px #0f172a, 0 0 0 6px #3b82f6; }
-        .badge-locked { background: rgba(51, 65, 85, 0.5); color: #64748b; }
+        
+        .badge-locked { background: rgba(51, 65, 85, 0.5); color: #64748b; border: 1px solid transparent; }
         .badge-unlocked { background: linear-gradient(135deg, rgba(251, 191, 36, 0.25), rgba(236, 72, 153, 0.25)); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.5); box-shadow: 0 0 20px rgba(251, 191, 36, 0.2); }
+        
         .floating-support { position: fixed; bottom: 24px; left: 24px; z-index: 100; }
         .support-btn { width: 56px; height: 56px; background: linear-gradient(135deg, #ec4899, #8b5cf6); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 24px; box-shadow: 0 8px 24px rgba(236, 72, 153, 0.4); cursor: pointer; transition: all 0.3s; animation: pulse-support 2s infinite; }
         .support-btn:hover { transform: scale(1.1); }
         @keyframes pulse-support { 0%, 100% { box-shadow: 0 8px 24px rgba(236, 72, 153, 0.4); } 50% { box-shadow: 0 8px 32px rgba(236, 72, 153, 0.7); } }
+        
         .support-menu { display: none; position: absolute; bottom: 68px; left: 0; width: 240px; max-width: calc(100vw - 48px); background: #1e293b; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4); overflow: hidden; }
         .support-menu.open { display: block; }
         .support-menu-item { display: flex; align-items: center; gap: 12px; padding: 12px 16px; color: #e2e8f0; text-decoration: none; transition: all 0.2s; border-bottom: 1px solid rgba(255, 255, 255, 0.05); font-size: 0.85rem; }
         .support-menu-item:last-child { border-bottom: none; }
         .support-menu-item:hover { background-color: rgba(59, 130, 246, 0.15); }
+        
         .mobile-menu-toggle { display: flex; }
         @media (min-width: 768px) { .mobile-menu-toggle { display: none !important; } }
         .mobile-nav-menu { display: none; }
         .mobile-nav-menu.open { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: #1e293b; border-top: 1px solid rgba(255,255,255,0.1); padding: 12px; gap: 8px; z-index: 60; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
         @media (min-width: 768px) { .mobile-nav-menu { display: flex !important; flex-direction: row !important; position: static !important; background: transparent !important; border: none !important; padding: 0 !important; box-shadow: none !important; } }
+        
         .empty-state-box { background: rgba(30, 41, 59, 0.5); border: 1px dashed rgba(148, 163, 184, 0.3); border-radius: 16px; padding: 30px 20px; text-align: center; }
+        
         .match-row { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-radius: 12px; background: rgba(30, 41, 59, 0.6); border: 1px solid rgba(255, 255, 255, 0.06); transition: all 0.2s; }
         .match-row:hover { background: rgba(30, 41, 59, 0.9); border-color: rgba(59, 130, 246, 0.4); }
+        
         .skeleton { background: linear-gradient(90deg, rgba(148,163,184,0.1) 25%, rgba(148,163,184,0.2) 50%, rgba(148,163,184,0.1) 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; border-radius: 8px; }
         @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+        
         .status-pill-mini { display: inline-block; padding: 2px 8px; border-radius: 9999px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+        
         .share-btn { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: #e2e8f0; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.2s; text-decoration: none; }
         .share-btn:hover { background: rgba(255,255,255,0.15); color: #fff; }
         .share-btn.live { background: linear-gradient(135deg, #dc2626, #991b1b); border-color: #ef4444; color: #fff; animation: pulseLive 1.5s infinite; }
         @keyframes pulseLive { 0%, 100% { box-shadow: 0 0 0 0 rgba(220,38,38,0.5); } 50% { box-shadow: 0 0 0 8px rgba(220,38,38,0); } }
+        
         .earn-stat { background: rgba(30, 41, 59, 0.6); border-radius: 12px; padding: 16px; border: 1px solid rgba(255, 255, 255, 0.06); text-align: center; }
         .earn-stat-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; color: #94a3b8; font-weight: 700; margin-bottom: 6px; }
         .earn-stat-value { font-size: 22px; font-weight: 900; line-height: 1.1; }
+        
         .earn-row { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 10px; background: rgba(30, 41, 59, 0.4); border: 1px solid rgba(255, 255, 255, 0.05); margin-bottom: 8px; }
         .earn-row:last-child { margin-bottom: 0; }
         .earn-row .er-icon { width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 15px; }
@@ -53,6 +65,7 @@
         .earn-row .er-right { text-align: right; flex-shrink: 0; }
         .earn-row .er-amt { font-size: 14px; font-weight: 900; }
         .earn-row .er-status { font-size: 10px; font-weight: 700; letter-spacing: 0.4px; margin-top: 2px; text-transform: uppercase; }
+        
         .user-chip-wrap { position: relative; flex-shrink: 0; display: inline-block; }
         #chipToggle { position: absolute; opacity: 0; pointer-events: none; width: 0; height: 0; }
         .user-chip { display: flex; align-items: center; gap: 6px; cursor: pointer; padding: 4px 8px 4px 4px; border-radius: 999px; background: rgba(124,58,237,.15); border: 1px solid rgba(168,85,247,.35); transition: background .2s; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: rgba(168,85,247,.3); }
@@ -73,6 +86,10 @@
         #chipToggle:checked ~ .chip-backdrop { display: block; }
         .user-chip, .user-menu { position: relative; z-index: 100; }
         @media (max-width: 720px) { .user-chip .uname { display: none; } .user-chip { padding: 3px 6px 3px 3px; gap: 4px; } .user-chip .avatar { width: 26px; height: 26px; font-size: .72rem; } .user-menu { min-width: 180px; padding: 6px; max-width: calc(100vw - 20px); right: 0; } .user-menu a, .user-menu .menu-btn { padding: 10px 12px; font-size: .82rem; } }
+        
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: rgba(0,0,0,0.1); }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(251,191,36,0.5); border-radius: 4px; }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -86,7 +103,7 @@
         <div class="support-btn" onclick="toggleSupportMenu()"><i class="fa-solid fa-headset"></i></div>
     </div>
 
-    <nav class="glass-panel w-full px-4 py-3 flex justify-between items-center sticky top-0 z-50 relative">
+    <nav class="glass-panel w-full px-4 py-3 flex justify-between items-center sticky top-0 z-50 relative border-b border-gray-800">
         <div class="flex items-center gap-3 min-w-0"><i class="fa-solid fa-gamepad text-blue-500 text-2xl flex-shrink-0"></i><span class="text-lg font-bold text-white whitespace-nowrap">Nepal Gaming</span></div>
         <button onclick="toggleMobileNav()" class="mobile-menu-toggle text-white text-2xl p-1"><i class="fa-solid fa-bars" id="hamburgerIcon"></i></button>
         <div id="mobileNav" class="mobile-nav-menu md:flex items-center gap-4 absolute md:static top-full left-0 right-0 md:bg-transparent bg-slate-900">
@@ -117,8 +134,10 @@
 
     <main class="flex-grow">
         <div class="profile-banner"></div>
-        <div class="container mx-auto px-4 sm:px-6 -mt-20 sm:-mt-24 relative z-10">
-            <div id="profile-loading" class="flex flex-col md:flex-row items-center md:items-end gap-4 sm:gap-6 mb-6">
+        <div class="container mx-auto px-4 sm:px-6 -mt-20 sm:-mt-24 relative z-10 max-w-5xl">
+            
+            <!-- LOADING -->
+            <div id="profile-loading" class="flex flex-col md:flex-row items-center md:items-end gap-4 sm:gap-6 mb-8">
                 <div class="skeleton w-24 h-24 sm:w-32 sm:h-32 rounded-full flex-shrink-0"></div>
                 <div class="flex-grow text-center md:text-left space-y-2">
                     <div class="skeleton h-8 w-64 mx-auto md:mx-0"></div>
@@ -126,14 +145,16 @@
                 </div>
             </div>
 
-            <div id="profile-notfound" class="hidden flex flex-col items-center text-center mb-6">
-                <div class="w-24 h-24 sm:w-32 sm:h-32 rounded-full bg-slate-700 flex items-center justify-center avatar-ring flex-shrink-0 mb-4"><i class="fa-solid fa-user-slash text-4xl sm:text-5xl text-gray-500"></i></div>
+            <!-- NOT FOUND -->
+            <div id="profile-notfound" class="hidden flex flex-col items-center text-center mb-6 glass-panel p-10 rounded-2xl">
+                <div class="w-24 h-24 sm:w-32 sm:h-32 rounded-full bg-slate-800 flex items-center justify-center avatar-ring flex-shrink-0 mb-4"><i class="fa-solid fa-user-slash text-4xl sm:text-5xl text-gray-500"></i></div>
                 <h1 class="text-2xl sm:text-3xl font-bold text-white mb-2">Player Not Found</h1>
                 <p class="text-gray-400 text-sm mb-5 max-w-md">We couldn't find a player with that ID or username.</p>
             </div>
 
-            <div id="profile-logged-out" class="hidden flex flex-col items-center text-center mb-6">
-                <div class="w-24 h-24 sm:w-32 sm:h-32 rounded-full bg-slate-700 flex items-center justify-center avatar-ring flex-shrink-0 mb-4"><i class="fa-solid fa-user text-4xl sm:text-5xl text-gray-500"></i></div>
+            <!-- LOGGED OUT -->
+            <div id="profile-logged-out" class="hidden flex flex-col items-center text-center mb-6 glass-panel p-10 rounded-2xl">
+                <div class="w-24 h-24 sm:w-32 sm:h-32 rounded-full bg-slate-800 flex items-center justify-center avatar-ring flex-shrink-0 mb-4"><i class="fa-solid fa-user text-4xl sm:text-5xl text-gray-500"></i></div>
                 <h1 class="text-2xl sm:text-3xl font-bold text-white mb-2">Your Player Profile</h1>
                 <p class="text-gray-400 text-sm mb-5 max-w-md">Log in to see your stats, earnings, and match history — or open any player's profile with their link.</p>
                 <div class="flex flex-wrap gap-3 justify-center">
@@ -141,134 +162,158 @@
                 </div>
             </div>
 
-            <div id="profile-header" class="hidden flex-col md:flex-row items-center md:items-end gap-4 sm:gap-6 mb-6">
-                <div id="profile-avatar" class="w-24 h-24 sm:w-32 sm:h-32 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center avatar-ring flex-shrink-0 text-4xl sm:text-5xl font-black text-white">?</div>
+            <!-- PROFILE HEADER -->
+            <div id="profile-header" class="hidden flex-col md:flex-row items-center md:items-end gap-4 sm:gap-6 mb-8">
+                <div id="profile-avatar" class="w-24 h-24 sm:w-32 sm:h-32 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center avatar-ring flex-shrink-0 text-4xl sm:text-5xl font-black text-white shadow-xl">?</div>
                 <div class="flex-grow text-center md:text-left">
                     <div class="flex items-center gap-2 justify-center md:justify-start flex-wrap mb-2">
-                        <h1 id="profile-name" class="text-2xl sm:text-3xl font-bold text-white">Player</h1>
+                        <h1 id="profile-name" class="text-3xl sm:text-4xl font-black text-white drop-shadow-md">Player</h1>
                         <span id="profile-rank-pill" class="bg-blue-500/20 border border-blue-500/40 text-blue-400 text-xs font-bold px-3 py-1 rounded-full"><i class="fa-solid fa-gamepad mr-1"></i> Player</span>
                     </div>
-                    <p id="profile-email" class="text-gray-400 text-sm mb-1">—</p>
+                    <p id="profile-email" class="text-gray-400 text-sm mb-1 font-medium">—</p>
                     <p id="profile-since" class="text-xs text-gray-500">—</p>
                     <div id="profile-actions" class="flex flex-wrap gap-2 mt-3 justify-center md:justify-start"></div>
                 </div>
             </div>
 
-            <!-- STATS -->
-            <div id="profile-stats" class="hidden grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mb-6">
-                <div class="glass-panel rounded-xl p-4 border border-gray-700/50" id="stat-earnings-card">
-                    <p class="text-xs text-gray-400 uppercase mb-1">Total Earnings</p>
-                    <p id="stat-earnings" class="text-xl sm:text-2xl font-bold text-green-400">Rs. 0</p>
-                    <p id="stat-earnings-sub" class="text-xs text-gray-600 mt-1">No winnings yet</p>
+            <!-- STATS GRID -->
+            <div id="profile-stats" class="hidden grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                <div class="glass-panel rounded-2xl p-5 border border-gray-700/50 relative overflow-hidden" id="stat-earnings-card">
+                    <div class="absolute top-0 right-0 w-16 h-16 bg-green-500 opacity-10 rounded-full blur-xl"></div>
+                    <p class="text-[11px] text-gray-400 uppercase tracking-wider font-bold mb-1">Total Earnings</p>
+                    <p id="stat-earnings" class="text-2xl font-black text-green-400">Rs. 0</p>
+                    <p id="stat-earnings-sub" class="text-[11px] text-gray-500 mt-2">No winnings yet</p>
                 </div>
-                <div class="glass-panel rounded-xl p-4 border border-gray-700/50">
-                    <p class="text-xs text-gray-400 uppercase mb-1">Tournaments</p>
-                    <p id="stat-tournaments" class="text-xl sm:text-2xl font-bold text-blue-400">0</p>
-                    <p id="stat-tournaments-sub" class="text-xs text-gray-600 mt-1">Not started</p>
+                <div class="glass-panel rounded-2xl p-5 border border-gray-700/50 relative overflow-hidden">
+                    <p class="text-[11px] text-gray-400 uppercase tracking-wider font-bold mb-1">Tournaments</p>
+                    <p id="stat-tournaments" class="text-2xl font-black text-blue-400">0</p>
+                    <p id="stat-tournaments-sub" class="text-[11px] text-gray-500 mt-2">Not started</p>
                 </div>
-                <div class="glass-panel rounded-xl p-4 border border-gray-700/50">
-                    <p class="text-xs text-gray-400 uppercase mb-1">Wins</p>
-                    <p id="stat-wins" class="text-xl sm:text-2xl font-bold text-yellow-400">0</p>
-                    <p id="stat-wins-sub" class="text-xs text-gray-600 mt-1">—</p>
+                <div class="glass-panel rounded-2xl p-5 border border-gray-700/50 relative overflow-hidden">
+                    <p class="text-[11px] text-gray-400 uppercase tracking-wider font-bold mb-1">Wins</p>
+                    <p id="stat-wins" class="text-2xl font-black text-yellow-400">0</p>
+                    <p id="stat-wins-sub" class="text-[11px] text-gray-500 mt-2">—</p>
                 </div>
-                <div class="glass-panel rounded-xl p-4 border border-gray-700/50">
-                    <p class="text-xs text-gray-400 uppercase mb-1">Win Rate</p>
-                    <p id="stat-winrate" class="text-xl sm:text-2xl font-bold text-purple-400">—%</p>
-                    <p id="stat-winrate-sub" class="text-xs text-gray-600 mt-1">—</p>
+                <div class="glass-panel rounded-2xl p-5 border border-gray-700/50 relative overflow-hidden">
+                    <p class="text-[11px] text-gray-400 uppercase tracking-wider font-bold mb-1">Win Rate</p>
+                    <p id="stat-winrate" class="text-2xl font-black text-purple-400">—%</p>
+                    <p id="stat-winrate-sub" class="text-[11px] text-gray-500 mt-2">—</p>
                 </div>
             </div>
 
-            <!-- ⭐ NEP COIN WALLET TRACKER -->
-            <div id="profileCoinTracker" class="hidden" style="background: linear-gradient(135deg, rgba(251,191,36,.15), rgba(20,12,45,.95)); border: 2px solid rgba(251,191,36,.6); border-radius: 18px; padding: 24px; margin-bottom: 26px;">
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 15px;">
-                <div>
-                  <h2 style="font-size: 1.2rem; font-weight: 900; color: #fbbf24; margin: 0;">🪙 My NEP Coins</h2>
-                  <p style="font-size: 0.85rem; color: #a8a3c9; margin-top: 4px;">Track your earnings and spending</p>
-                </div>
-                <div style="text-align: right; background: rgba(0,0,0,0.3); padding: 10px 20px; border-radius: 12px; border: 1px solid rgba(251,191,36,.3);">
-                  <div style="font-size: 0.75rem; color: #a8a3c9; text-transform: uppercase; font-weight: 800;">Current Balance</div>
-                  <div id="profileCoinBalance" style="font-size: 2rem; font-weight: 900; color: #fff; line-height: 1;">0</div>
-                </div>
-              </div>
-
-              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px;">
-                <div style="background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.3); padding: 12px; border-radius: 10px; text-align: center;">
-                  <div style="font-size: 0.75rem; color: #4ade80; font-weight: 800;">TOTAL EARNED</div>
-                  <div id="profileCoinEarned" style="font-size: 1.3rem; font-weight: 900; color: #fff;">0</div>
-                </div>
-                <div style="background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3); padding: 12px; border-radius: 10px; text-align: center;">
-                  <div style="font-size: 0.75rem; color: #fca5a5; font-weight: 800;">TOTAL SPENT</div>
-                  <div id="profileCoinSpent" style="font-size: 1.3rem; font-weight: 900; color: #fff;">0</div>
-                </div>
-              </div>
-
-              <h3 style="font-size: 0.95rem; font-weight: 800; color: #fff; margin-bottom: 10px;">Recent Transactions</h3>
-              <div id="profileCoinHistory" style="display: flex; flex-direction: column; gap: 8px;">
-                <div style="text-align: center; color: #6b7280; font-size: 0.85rem; padding: 10px;">Loading history...</div>
-              </div>
-            </div>
-
-            <div id="profile-refCard" class="hidden glass-panel rounded-xl p-5 sm:p-6 mb-6">
-                <div class="flex items-center gap-3 mb-4 flex-wrap">
-                    <div class="w-11 h-11 rounded-lg flex items-center justify-center text-xl flex-shrink-0" style="background:linear-gradient(135deg,#7c3aed,#a855f7);box-shadow:0 6px 18px rgba(124,58,237,.4);">🤝</div>
+            <!-- ⭐ PREMIUM NEP COIN WALLET -->
+            <div id="profileCoinTracker" class="hidden glass-panel rounded-2xl p-6 sm:p-8 mb-8 border border-yellow-500/40 shadow-[0_0_40px_rgba(251,191,36,0.1)] relative overflow-hidden">
+                <!-- Background Glow -->
+                <div class="absolute top-0 right-0 -mr-20 -mt-20 w-80 h-80 bg-yellow-500 opacity-[0.07] rounded-full blur-3xl pointer-events-none"></div>
+                
+                <div class="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-6">
                     <div>
-                        <h2 class="text-lg font-bold text-white">Refer &amp; Earn Rs 20</h2>
-                        <p class="text-xs text-gray-400">Invite friends · Earn Rs 20 per paid signup</p>
+                        <h2 class="text-2xl font-black text-white flex items-center gap-2">
+                            <i class="fa-solid fa-coins text-yellow-400 drop-shadow-[0_0_8px_rgba(251,191,36,0.8)]"></i> NEP Coins
+                        </h2>
+                        <p class="text-sm text-gray-400 mt-1 font-medium">Use coins for tournament entries & store items.</p>
+                    </div>
+                    <div class="bg-black/50 border border-yellow-500/40 px-8 py-4 rounded-xl text-center min-w-[180px] shadow-inner">
+                        <div class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Current Balance</div>
+                        <div id="profileCoinBalance" class="text-4xl font-black text-yellow-400 drop-shadow-[0_0_12px_rgba(251,191,36,0.6)] leading-none">0</div>
                     </div>
                 </div>
-                <div class="rounded-lg p-4 mb-4" style="background:rgba(15,8,35,.55);">
-                    <ol class="text-sm leading-7 text-purple-100" style="padding-left:18px;">
-                        <li>Share your link with a friend</li>
-                        <li>They sign up &amp; join <b style="color:#fbbf24;">any paid tournament</b></li>
-                        <li>You get <b style="color:#fbbf24;">Rs 20</b> in your earnings</li>
+
+                <div class="grid grid-cols-2 gap-4 mb-8 relative z-10">
+                    <div class="bg-green-500/10 border border-green-500/20 rounded-xl p-4 flex flex-col items-center justify-center">
+                        <span class="text-[11px] font-bold text-green-400 uppercase tracking-wider mb-1 flex items-center gap-1"><i class="fa-solid fa-arrow-down"></i> Total Earned</span>
+                        <span id="profileCoinEarned" class="text-2xl font-black text-white">0</span>
+                    </div>
+                    <div class="bg-red-500/10 border border-red-500/20 rounded-xl p-4 flex flex-col items-center justify-center">
+                        <span class="text-[11px] font-bold text-red-400 uppercase tracking-wider mb-1 flex items-center gap-1"><i class="fa-solid fa-arrow-up"></i> Total Spent</span>
+                        <span id="profileCoinSpent" class="text-2xl font-black text-white">0</span>
+                    </div>
+                </div>
+
+                <div class="relative z-10">
+                    <h3 class="text-sm font-bold text-white mb-3 flex items-center gap-2 border-b border-gray-700 pb-2">
+                        <i class="fa-solid fa-clock-rotate-left text-gray-400"></i> Recent Transactions
+                    </h3>
+                    <div id="profileCoinHistory" class="space-y-2 max-h-[300px] overflow-y-auto pr-2 custom-scrollbar">
+                        <div class="text-center text-gray-500 py-4 text-sm">Loading history...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- REFERRAL CARD -->
+            <div id="profile-refCard" class="hidden glass-panel rounded-2xl p-6 sm:p-8 mb-8 border border-purple-500/30">
+                <div class="flex items-center gap-3 mb-4 flex-wrap">
+                    <div class="w-12 h-12 rounded-xl flex items-center justify-center text-2xl flex-shrink-0 bg-gradient-to-br from-purple-600 to-pink-500 shadow-lg shadow-purple-500/30">🤝</div>
+                    <div>
+                        <h2 class="text-xl font-bold text-white">Refer &amp; Earn Rs 20</h2>
+                        <p class="text-xs text-gray-400 mt-1">Invite friends · Earn Rs 20 per paid signup</p>
+                    </div>
+                </div>
+                <div class="rounded-xl p-4 mb-4 bg-slate-800/50 border border-gray-700/50">
+                    <ol class="text-sm leading-relaxed text-purple-100" style="padding-left:18px;">
+                        <li class="mb-1">Share your unique link with a friend</li>
+                        <li class="mb-1">They sign up &amp; join <b style="color:#fbbf24;">any paid tournament</b></li>
+                        <li>You get <b style="color:#fbbf24;">Rs 20</b> in your earnings automatically</li>
                     </ol>
                 </div>
-                <div class="rounded-lg p-3 mb-3 flex items-center gap-3" style="background:rgba(15,8,35,.75);border:1px dashed rgba(168,85,247,.5);">
+                <div class="rounded-xl p-3 mb-4 flex items-center gap-3 bg-slate-900/80 border border-dashed border-purple-500/40">
                     <input type="text" id="p-refLink" readonly class="flex-1 bg-transparent text-white text-xs font-mono outline-none truncate" value="Loading..." />
                 </div>
                 <div class="flex gap-3 flex-wrap">
-                    <button id="p-refCopy" class="flex-1 min-w-[130px] py-2.5 rounded-lg font-bold text-sm text-white transition" style="background:linear-gradient(135deg,#7c3aed,#a855f7);box-shadow:0 6px 18px rgba(124,58,237,.4);" onclick="copyRefLink()">📋 Copy Link</button>
-                    <a id="p-refWa" href="#" target="_blank" rel="noopener" class="flex-1 min-w-[130px] py-2.5 rounded-lg font-bold text-sm text-center text-white transition" style="background:linear-gradient(135deg,#25d366,#16a34a);box-shadow:0 6px 18px rgba(37,211,102,.35);">💬 Share on WhatsApp</a>
+                    <button id="p-refCopy" class="flex-1 min-w-[130px] py-3 rounded-xl font-bold text-sm text-white transition bg-gradient-to-r from-purple-600 to-purple-500 hover:from-purple-500 hover:to-purple-400 shadow-lg shadow-purple-500/30" onclick="copyRefLink()">📋 Copy Link</button>
+                    <a id="p-refWa" href="#" target="_blank" rel="noopener" class="flex-1 min-w-[130px] py-3 rounded-xl font-bold text-sm text-center text-white transition bg-gradient-to-r from-[#25d366] to-[#16a34a] shadow-lg shadow-[#25d366]/30">💬 Share on WhatsApp</a>
                 </div>
-                <div class="mt-4 text-sm text-purple-200 flex gap-5 flex-wrap">
+                <div class="mt-4 text-sm text-purple-200 flex gap-6 flex-wrap bg-black/20 p-3 rounded-lg">
                     <span>Referrals: <b id="p-refCount" style="color:#fbbf24;">0</b></span>
                     <span>Earned: <b id="p-refEarned" style="color:#fbbf24;">Rs. 0</b></span>
                 </div>
             </div>
 
-            <div id="profile-earnings" class="hidden glass-panel rounded-xl p-5 sm:p-6 mb-6">
-                <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
-                    <h2 class="text-lg font-bold text-white"><i class="fa-solid fa-sack-dollar text-green-400 mr-2"></i>My Earnings</h2>
-                    <span class="text-xs text-gray-500">Only visible to you</span>
+            <!-- CASH EARNINGS PANEL -->
+            <div id="profile-earnings" class="hidden glass-panel rounded-2xl p-6 sm:p-8 mb-8 border border-green-500/30">
+                <div class="flex items-center justify-between mb-6 flex-wrap gap-2 border-b border-gray-700 pb-4">
+                    <h2 class="text-xl font-bold text-white flex items-center gap-2"><i class="fa-solid fa-sack-dollar text-green-400"></i> My Cash Earnings</h2>
+                    <span class="text-xs font-bold text-green-400 bg-green-500/10 px-3 py-1 rounded-full border border-green-500/20">Private</span>
                 </div>
-                <div class="grid grid-cols-3 gap-3 mb-5">
-                    <div class="earn-stat"><div class="earn-stat-label">Total Won</div><div id="earn-total" class="earn-stat-value text-green-400">Rs. 0</div></div>
-                    <div class="earn-stat"><div class="earn-stat-label">Pending</div><div id="earn-pending" class="earn-stat-value text-yellow-400">Rs. 0</div></div>
-                    <div class="earn-stat"><div class="earn-stat-label">Paid</div><div id="earn-paid" class="earn-stat-value text-blue-400">Rs. 0</div></div>
+                <div class="grid grid-cols-3 gap-4 mb-6">
+                    <div class="earn-stat border-green-500/20">
+                        <div class="earn-stat-label text-green-400">Total Won</div>
+                        <div id="earn-total" class="earn-stat-value text-green-400">Rs. 0</div>
+                    </div>
+                    <div class="earn-stat border-yellow-500/20">
+                        <div class="earn-stat-label text-yellow-400">Pending</div>
+                        <div id="earn-pending" class="earn-stat-value text-yellow-400">Rs. 0</div>
+                    </div>
+                    <div class="earn-stat border-blue-500/20">
+                        <div class="earn-stat-label text-blue-400">Paid</div>
+                        <div id="earn-paid" class="earn-stat-value text-blue-400">Rs. 0</div>
+                    </div>
                 </div>
-                <h3 class="text-sm font-bold text-white mb-3 flex items-center gap-2"><i class="fa-solid fa-clock-rotate-left text-purple-400"></i> Recent Activity</h3>
+                <h3 class="text-sm font-bold text-white mb-3 flex items-center gap-2"><i class="fa-solid fa-clock-rotate-left text-gray-400"></i> Recent Cash Activity</h3>
                 <div id="earn-list"></div>
-                <div id="earn-empty" class="hidden empty-state-box"><i class="fa-solid fa-sack-dollar text-4xl text-gray-600 mb-3"></i><p class="text-white font-bold mb-1">No earnings yet</p><p class="text-sm text-gray-400">Win a tournament or refer a friend to start earning.</p></div>
+                <div id="earn-empty" class="hidden empty-state-box mt-4"><i class="fa-solid fa-sack-dollar text-4xl text-gray-600 mb-3"></i><p class="text-white font-bold mb-1">No earnings yet</p><p class="text-sm text-gray-400">Win a tournament to start earning cash.</p></div>
             </div>
 
-            <div id="profile-achievements" class="hidden glass-panel rounded-xl p-5 sm:p-6 mb-6">
-                <h2 class="text-lg font-bold text-white mb-4"><i class="fa-solid fa-medal text-yellow-500 mr-2"></i>Achievements</h2>
-                <p class="text-xs text-gray-500 mb-4">Unlock badges as you compete in tournaments</p>
+            <!-- ACHIEVEMENTS -->
+            <div id="profile-achievements" class="hidden glass-panel rounded-2xl p-6 sm:p-8 mb-8">
+                <h2 class="text-xl font-bold text-white mb-2"><i class="fa-solid fa-medal text-yellow-500 mr-2"></i>Achievements</h2>
+                <p class="text-xs text-gray-400 mb-5">Unlock badges as you compete in tournaments</p>
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                    <div id="ach-king" class="text-center p-3 rounded-lg badge-locked transition"><i class="fa-solid fa-crown text-2xl mb-2"></i><p class="text-xs font-bold">Tournament King</p><p class="text-[10px] opacity-70">10+ wins</p></div>
-                    <div id="ach-fire" class="text-center p-3 rounded-lg badge-locked transition"><i class="fa-solid fa-fire text-2xl mb-2"></i><p class="text-xs font-bold">On Fire</p><p class="text-[10px] opacity-70">3+ wins</p></div>
-                    <div id="ach-bolt" class="text-center p-3 rounded-lg badge-locked transition"><i class="fa-solid fa-bolt text-2xl mb-2"></i><p class="text-xs font-bold">Speed Demon</p><p class="text-[10px] opacity-70">5+ tournaments</p></div>
-                    <div id="ach-shield" class="text-center p-3 rounded-lg badge-locked transition"><i class="fa-solid fa-shield-halved text-2xl mb-2"></i><p class="text-xs font-bold">Survivor</p><p class="text-[10px] opacity-70">Join 1st tournament</p></div>
+                    <div id="ach-king" class="text-center p-4 rounded-xl badge-locked transition"><i class="fa-solid fa-crown text-2xl mb-2"></i><p class="text-xs font-bold">Tournament King</p><p class="text-[10px] opacity-70">10+ wins</p></div>
+                    <div id="ach-fire" class="text-center p-4 rounded-xl badge-locked transition"><i class="fa-solid fa-fire text-2xl mb-2"></i><p class="text-xs font-bold">On Fire</p><p class="text-[10px] opacity-70">3+ wins</p></div>
+                    <div id="ach-bolt" class="text-center p-4 rounded-xl badge-locked transition"><i class="fa-solid fa-bolt text-2xl mb-2"></i><p class="text-xs font-bold">Speed Demon</p><p class="text-[10px] opacity-70">5+ tournaments</p></div>
+                    <div id="ach-shield" class="text-center p-4 rounded-xl badge-locked transition"><i class="fa-solid fa-shield-halved text-2xl mb-2"></i><p class="text-xs font-bold">Survivor</p><p class="text-[10px] opacity-70">Join 1st tournament</p></div>
                 </div>
             </div>
 
-            <div id="profile-matches" class="hidden glass-panel rounded-xl overflow-hidden mb-6">
-                <div class="p-4 sm:p-6 border-b border-gray-700 flex justify-between items-center">
+            <!-- RECENT MATCHES -->
+            <div id="profile-matches" class="hidden glass-panel rounded-2xl overflow-hidden mb-8">
+                <div class="p-5 sm:p-6 border-b border-gray-700 flex justify-between items-center bg-slate-800/50">
                     <h2 class="text-lg font-bold text-white"><i class="fa-solid fa-clock-rotate-left text-purple-500 mr-2"></i>Recent Matches</h2>
-                    <span id="matches-count" class="text-xs text-gray-500"></span>
+                    <span id="matches-count" class="text-xs font-bold text-gray-400 bg-gray-800 px-3 py-1 rounded-full"></span>
                 </div>
-                <div id="matches-list" class="p-3 sm:p-4 space-y-2"></div>
-                <div id="matches-empty" class="hidden empty-state-box m-4 sm:m-6">
+                <div id="matches-list" class="p-4 space-y-2"></div>
+                <div id="matches-empty" class="hidden empty-state-box m-6">
                     <i class="fa-solid fa-gamepad text-4xl text-gray-600 mb-3"></i>
                     <p class="text-white font-bold mb-1">No matches yet</p>
                     <p class="text-sm text-gray-400 mb-4">Match history will appear here after their first tournament.</p>
@@ -278,10 +323,10 @@
         </div>
     </main>
 
-    <footer class="glass-panel w-full p-5 sm:p-6 mt-8">
+    <footer class="glass-panel w-full p-6 mt-8">
         <div class="container mx-auto max-w-6xl flex flex-col md:flex-row justify-between items-center gap-4">
             <div class="flex items-center gap-2"><i class="fa-solid fa-gamepad text-blue-500 text-xl"></i><span class="font-bold text-white">Nepal Gaming</span></div>
-            <div class="text-xs sm:text-sm text-gray-500">© 2026 Nepal Gaming. All rights reserved.</div>
+            <div class="text-xs text-gray-500">© 2026 Nepal Gaming. All rights reserved.</div>
         </div>
     </footer>
 
@@ -430,25 +475,42 @@
             header.classList.remove('hidden');
             header.classList.add('flex');
 
-            // ⭐ Load Coin Data (Works for own profile and public profiles)
+            // ⭐ Load Coin Data
             if (coinBox) {
                 coinBox.classList.remove('hidden');
                 const coinBal = Number(profile.coinBalance || 0);
                 document.getElementById('profileCoinBalance').textContent = coinBal.toLocaleString();
 
                 try {
-                    const ledgerQuery = query(collection(db, 'coin_ledger'), where('userId', '==', viewedUid), orderBy('createdAt', 'desc'), limit(15));
-                    const ledgerSnap = await getDocs(ledgerQuery);
+                    // Try fetching ordered (requires index)
+                    let ledgerQuery = query(collection(db, 'coin_ledger'), where('userId', '==', viewedUid), orderBy('createdAt', 'desc'), limit(15));
+                    let ledgerSnap;
+                    
+                    try {
+                        ledgerSnap = await getDocs(ledgerQuery);
+                    } catch (e) {
+                        // Fallback if index is missing
+                        console.warn("Index missing, falling back to unordered fetch");
+                        ledgerQuery = query(collection(db, 'coin_ledger'), where('userId', '==', viewedUid), limit(15));
+                        ledgerSnap = await getDocs(ledgerQuery);
+                    }
                     
                     let totalEarned = 0;
                     let totalSpent = 0;
                     let historyHTML = '';
 
                     if (ledgerSnap.empty) {
-                        document.getElementById('profileCoinHistory').innerHTML = '<div style="text-align: center; color: #6b7280; font-size: 0.85rem; padding: 10px;">No transactions yet. Play a match to earn coins!</div>';
+                        document.getElementById('profileCoinHistory').innerHTML = '<div style="text-align: center; color: #6b7280; font-size: 0.85rem; padding: 15px;">No transactions yet. Play a match to earn coins!</div>';
                     } else {
-                        ledgerSnap.forEach(doc => {
-                            const tx = doc.data();
+                        // Sort client-side just in case fallback was used
+                        const docsArray = ledgerSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+                        docsArray.sort((a, b) => {
+                            const tA = a.createdAt?.seconds || 0;
+                            const tB = b.createdAt?.seconds || 0;
+                            return tB - tA;
+                        });
+
+                        docsArray.forEach(tx => {
                             const amount = Number(tx.amount || 0);
                             const isPositive = amount > 0;
                             
@@ -458,12 +520,17 @@
                             const dateStr = tx.createdAt?.toDate ? tx.createdAt.toDate().toLocaleDateString('en-GB', { day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit' }) : 'Just now';
                             
                             historyHTML += `
-                                <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.03); padding: 10px 14px; border-radius: 8px; border-left: 3px solid ${isPositive ? '#4ade80' : '#ef4444'};">
-                                    <div>
-                                        <div style="font-weight: 800; color: #fff; font-size: 0.85rem;">${tx.description || tx.type}</div>
-                                        <div style="font-size: 0.7rem; color: #9ca3af;">${dateStr}</div>
+                                <div class="flex justify-between items-center bg-slate-800/40 p-3 rounded-xl border border-gray-700/50 hover:bg-slate-800/60 transition">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-8 h-8 rounded-full flex items-center justify-center ${isPositive ? 'bg-green-500/20 text-green-400' : 'bg-red-500/20 text-red-400'}">
+                                            <i class="fa-solid ${isPositive ? 'fa-arrow-down' : 'fa-arrow-up'} text-xs"></i>
+                                        </div>
+                                        <div>
+                                            <div class="font-bold text-white text-sm">${escapeHtml(tx.description || tx.type)}</div>
+                                            <div class="text-[11px] text-gray-500 mt-0.5">${dateStr}</div>
+                                        </div>
                                     </div>
-                                    <div style="font-weight: 900; font-size: 1rem; color: ${isPositive ? '#4ade80' : '#fca5a5'};">
+                                    <div class="font-black text-base ${isPositive ? 'text-green-400' : 'text-red-400'} drop-shadow-sm">
                                         ${isPositive ? '+' : ''}${amount.toLocaleString()}
                                     </div>
                                 </div>
@@ -475,7 +542,7 @@
                     document.getElementById('profileCoinSpent').textContent = totalSpent.toLocaleString();
                 } catch (e) {
                     console.log("Coin ledger error:", e);
-                    document.getElementById('profileCoinHistory').innerHTML = '<div style="text-align: center; color: #6b7280; font-size: 0.85rem;">History unavailable.</div>';
+                    document.getElementById('profileCoinHistory').innerHTML = '<div style="text-align: center; color: #6b7280; font-size: 0.85rem;">No transactions found.</div>';
                 }
             }
 
@@ -527,7 +594,7 @@
             const totalTournaments = regs.length;
             const wins = payouts.filter(p => { const rk = String(p.rank || ''); return rk === '1' || rk.startsWith('1 '); }).length;
             const winRate = totalTournaments > 0 ? Math.round((wins / totalTournaments) * 100) : null;
-            const card = document.getElementById('stat-earnings-card'); if (card) { card.querySelector('p:first-child').textContent = 'Earnings'; const valEl = document.getElementById('stat-earnings'); valEl.textContent = '🔒'; valEl.className = 'text-xl sm:text-2xl font-bold text-gray-500'; const subEl = document.getElementById('stat-earnings-sub'); subEl.textContent = 'Private'; subEl.className = 'text-xs text-gray-600 mt-1'; }
+            const card = document.getElementById('stat-earnings-card'); if (card) { card.querySelector('p:first-child').textContent = 'Earnings'; const valEl = document.getElementById('stat-earnings'); valEl.textContent = '🔒'; valEl.className = 'text-2xl font-black text-gray-500'; const subEl = document.getElementById('stat-earnings-sub'); subEl.textContent = 'Private'; subEl.className = 'text-[11px] text-gray-600 mt-2'; }
             document.getElementById('stat-tournaments').textContent = totalTournaments; document.getElementById('stat-tournaments-sub').textContent = totalTournaments > 0 ? `${regs.filter(r => r.status === 'confirmed').length} confirmed` : 'Not started';
             document.getElementById('stat-wins').textContent = wins; document.getElementById('stat-wins-sub').textContent = wins > 0 ? `🥇 ${wins} first-place finish${wins !== 1 ? 'es' : ''}` : '—';
             document.getElementById('stat-winrate').textContent = winRate === null ? '—%' : winRate + '%'; document.getElementById('stat-winrate-sub').textContent = winRate === null ? '—' : (winRate >= 50 ? '🔥 Strong player' : 'Keep pushing!');
