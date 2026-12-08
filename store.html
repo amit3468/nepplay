@@ -72,30 +72,23 @@
     </div>
 
     <script>
-        // YOU CAN CHANGE THE "sell" PRICE HERE TO CONTROL YOUR PROFIT!
+        // UPDATED: Prices calculated with exactly +15 Rs profit from your supplier list
         const products = [
-            { id: '25', name: '25 Diamonds', cost: 30, sell: 40 },
-            { id: '50', name: '50 Diamonds', cost: 60, sell: 75 },
-            { id: '115', name: '115 Diamonds', cost: 110, sell: 130 },
-            { id: '240', name: '240 Diamonds', cost: 220, sell: 260 },
-            { id: '355', name: '355 Diamonds', cost: 330, sell: 380 },
-            { id: '480', name: '480 Diamonds', cost: 440, sell: 500 },
-            { id: '610', name: '610 Diamonds', cost: 550, sell: 620 },
-            { id: '850', name: '850 Diamonds', cost: 770, sell: 850 },
-            { id: '1090', name: '1090 Diamonds', cost: 1000, sell: 1100 },
-            { id: '1240', name: '1240 Diamonds', cost: 1100, sell: 1220 },
-            { id: '1850', name: '1850 Diamonds', cost: 1650, sell: 1800 },
-            { id: '2530', name: '2530 Diamonds', cost: 2200, sell: 2400 },
-            { id: '5060', name: '5060 Diamonds', cost: 4400, sell: 4700 },
-            { id: 'wl', name: 'Weekly Lite', cost: 90, sell: 110, icon: 'fa-ticket' },
-            { id: 'wm', name: 'Weekly Membership', cost: 220, sell: 260, icon: 'fa-crown' },
-            { id: 'mm', name: 'Monthly Membership', cost: 1100, sell: 1200, icon: 'fa-calendar-check' },
-            { id: 'lp6', name: 'Level Up Pass (Lvl 6)', cost: 75, sell: 90, icon: 'fa-arrow-up' },
-            { id: 'lp10', name: 'Level Up Pass (Lvl 10)', cost: 110, sell: 130, icon: 'fa-arrow-up' },
-            { id: 'lp15', name: 'Level Up Pass (Lvl 15)', cost: 110, sell: 130, icon: 'fa-arrow-up' },
-            { id: 'lp20', name: 'Level Up Pass (Lvl 20)', cost: 110, sell: 130, icon: 'fa-arrow-up' },
-            { id: 'lp25', name: 'Level Up Pass (Lvl 25)', cost: 110, sell: 130, icon: 'fa-arrow-up' },
-            { id: 'lp30', name: 'Level Up Pass (Lvl 30)', cost: 150, sell: 180, icon: 'fa-arrow-up' }
+            { name: '115 Diamonds', cost: 90, sell: 105 },
+            { name: '240 Diamonds', cost: 180, sell: 195 },
+            { name: '355 Diamonds', cost: 275, sell: 290 },
+            { name: '480 Diamonds', cost: 360, sell: 375 },
+            { name: '610 Diamonds', cost: 480, sell: 495 },
+            { name: '1240 Diamonds', cost: 970, sell: 985 },
+            { name: '2090 Diamonds', cost: 1620, sell: 1635 },
+            { name: '2530 Diamonds', cost: 1870, sell: 1885 },
+            { name: '3770 Diamonds', cost: 2830, sell: 2845 },
+            { name: '5060 Diamonds', cost: 3750, sell: 3765 },
+            { name: '6300 Diamonds', cost: 4700, sell: 4715 },
+            { name: '10120 Diamonds', cost: 7399, sell: 7414 },
+            { name: 'Level Up 800', cost: 195, sell: 210, icon: 'fa-arrow-up' },
+            { name: 'Weekly Membership', cost: 190, sell: 205, icon: 'fa-crown' },
+            { name: 'Monthly Membership', cost: 950, sell: 965, icon: 'fa-calendar-check' }
         ];
 
         const grid = document.getElementById('storeGrid');
@@ -103,12 +96,11 @@
 
         // Function to generate the store items
         products.forEach(p => {
-            const isPass = p.name.includes('Pass') || p.name.includes('Membership') || p.name.includes('Lite');
+            const isPass = p.name.includes('Pass') || p.name.includes('Membership') || p.name.includes('Level Up');
             const icon = isPass ? (p.icon || 'fa-ticket') : 'fa-gem';
             const color = isPass ? 'text-purple-400' : 'text-blue-400';
             const bgColor = isPass ? 'bg-purple-500/10' : 'bg-blue-500/10';
 
-            // Note: Changed from <a> to <button> to trigger the modal instead of WhatsApp directly
             grid.innerHTML += `
                 <div class="store-item rounded-xl p-4 flex flex-col justify-between items-center text-center">
                     <div class="w-12 h-12 rounded-full ${bgColor} flex items-center justify-center mb-3">
