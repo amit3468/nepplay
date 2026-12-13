@@ -2302,3 +2302,121 @@ window.modalDeductCoins = async function(uid) {
     window.showToast('❌ ' + err.message, true);
   }
 };
+
+// ============================================================
+// CREATE TOURNAMENT TOOL
+// ============================================================
+
+window.toggleCreateEntryFee = function() {
+  const type = document.getElementById('ctEntryType').value;
+  const feeWrap = document.getElementById('ctFeeWrap');
+  if (feeWrap) {
+    feeWrap.style.display = type === 'paid' ? 'block' : 'none';
+  }
+};
+
+window.resetCreateForm = function() {
+  const form = document.getElementById('createTournamentForm');
+  if (form) form.reset();
+  window.toggleCreateEntryFee();
+  const status = document.getElementById('ctStatus');
+  if (status) status.style.display = 'none';
+};
+
+window.submitCreateTournament = async function(e) {
+  e.preventDefault();
+  
+  const btn = document.getElementById('ctSubmitBtn');
+  const statusDiv = document.getElementById('ctStatus');
+  
+  btn.disabled = true;
+  btn.textContent = '⏳ Creating...';
+  statusDiv.style.display = 'none';
+
+  try {
+    const title = document.getElementById('ctTitle').value.trim();
+    const game = document.getElementById('ctGame').value;
+    const mode = document.getElementById('ctMode').value;
+    const entryType = document.getElementById('ctEntryType').value;
+    const entryFee = entryType === 'paid' ? Number(document.getElementById('ctEntryFee').value) : 0;
+    const prizePool = Number(document.getElementById('ctPrizePool').value) || 0;
+    const topKillsPrize = Number(document.getElementById('ctTopKills').value) || 0;
+    const date = document.getElementById('ctDate').value;
+    const time = document.getElementById('ctTime').value;
+    const maxPlayers = Number(document.getElementById('ctMax').value) || 100;
+    const description = document.getElementById('ctDesc').value.trim();
+
+    if (!title || !game || !mode || !date || !time) {
+      throw new Error("Please fill all required fields.");
+    }
+
+    const tournamentData = {
+      title,
+      game,
+      mode,
+      entryType,
+      entryFee,
+      prizePool,
+      topKillsPrize,
+      date,
+      time,
+      maxPlayers,
+      description,
+      status: 'upcoming',
+      createdAt: serverTimestamp()
+    };
+
+    await addDoc(collection(db, 'tournaments'), tournamentData);
+
+    window.showToast('✅ Tournament created successfully!');
+    statusDiv.style.display = 'block';
+    statusDiv.style.color = '#4ade80';
+    statusDiv.textContent = '✅ Tournament created successfully!';
+    
+    window.resetCreateForm();
+    await window.loadTournamentsAdmin();
+    
+  } catch (error) {
+    console.error("Error creating tournament:", error);
+    statusDiv.style.display = 'block';
+    statusDiv.style.color = '#ef4444';
+    statusDiv.textContent = '❌ Error: ' + error.message;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '🚀 Create Tournament';
+  }
+};
+
+window.loadRecentCreated = async function() {
+  const list = document.getElementById('recentCreatedTournaments');
+  if (!list) return;
+  
+  try {
+    const snap = await getDocs(collection(db, 'tournaments'));
+    const tournaments = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    
+    // Sort newest first
+    tournaments.sort((a, b) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0));
+    const recent = tournaments.slice(0, 5);
+
+    if (!recent.length) {
+      list.innerHTML = '<div class="empty-state">No tournaments created yet.</div>';
+      return;
+    }
+
+    list.innerHTML = recent.map(t => `
+      <div class="reg-card clickable-row" onclick="showSection('tournaments', document.querySelector('[data-section=tournaments]'))" style="padding:12px; margin-bottom:8px;">
+        <div class="reg-icon" style="background:#a855f7;color:#fff;width:32px;height:32px;font-size:14px;">🏆</div>
+        <div class="reg-main">
+          <div class="reg-line-1"><b>${escapeDetail(t.title)}</b></div>
+          <div class="reg-line-2" style="font-size:11px;">${escapeDetail(t.game)} · ${escapeDetail(t.mode)} · ${t.date} at ${t.time}</div>
+        </div>
+        <div class="reg-right">
+          <span class="type-chip ${t.entryType === 'paid' ? 'paid' : 'free'}">${t.entryType === 'paid' ? 'Paid' : 'Free'}</span>
+        </div>
+      </div>
+    `).join('');
+  } catch (err) {
+    console.error('Error loading recent tournaments:', err);
+  }
+};
