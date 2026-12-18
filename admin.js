@@ -102,6 +102,11 @@ function showGatePanel(panelId) {
 
 async function verifyAdminAndBoot(user) {
   try {
+    // Direct allow for the main admin email (prevents lockout)
+    if (user.email && user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
+      currentAdminEmail = user.email;
+      return true;
+    }
     const userDoc = await getDoc(doc(db, 'users', user.uid));
     if (!userDoc.exists()) return false;
     const data = userDoc.data();
@@ -110,7 +115,8 @@ async function verifyAdminAndBoot(user) {
     return true;
   } catch (err) {
     console.error('Admin verify failed:', err);
-    return false;
+    // Fallback if rules block reading users doc
+    return user.email && user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase();
   }
 }
 
